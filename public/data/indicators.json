@@ -1294,43 +1294,6 @@
       "note": "Classe 9: 3.3. Silvicultura. Área classificada, não produção econômica ou desmatamento."
     },
     {
-      "id": "revenue",
-      "module": "finance",
-      "title": "Receita orçamentária",
-      "value": 95000000,
-      "unit": "R$",
-      "source": "SICONFI",
-      "agency": "Tesouro Nacional",
-      "reference": "Exemplo fictício",
-      "url": "https://siconfi.tesouro.gov.br/",
-      "collectedAt": null,
-      "municipalityCode": "4127965",
-      "status": "mock",
-      "series": [
-        {
-          "period": "2020",
-          "value": 76000000.0
-        },
-        {
-          "period": "2021",
-          "value": 81700000.0
-        },
-        {
-          "period": "2022",
-          "value": 78850000.0
-        },
-        {
-          "period": "2023",
-          "value": 89300000.0
-        },
-        {
-          "period": "2024",
-          "value": 95000000
-        }
-      ],
-      "note": "Números fictícios exclusivamente para demonstração; TODO: integrar e validar fonte."
-    },
-    {
       "id": "health-ambulatory-sus",
       "module": "health",
       "title": "Estabelecimentos com atendimento ambulatorial SUS",

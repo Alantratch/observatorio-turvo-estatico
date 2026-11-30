@@ -37,6 +37,10 @@ class ETLTests(unittest.TestCase):
     def test_snapshot_metadata(self):
         etl.validate(json.loads((etl.DATA / 'indicators.json').read_text()))
 
+    def test_finance_snapshot_has_no_demo_values(self):
+        snapshot = json.loads((etl.DATA / 'indicators.json').read_text())
+        self.assertFalse(any(item['module'] == 'finance' and item['status'] != 'real' for item in snapshot['indicators']))
+
     def test_failure_keeps_snapshot(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:
