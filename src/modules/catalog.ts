@@ -15,3 +15,13 @@ export const modules = [
  ['about','Sobre / Metodologia','Como os dados chegam até você'],
 ] as const;
 export type ModuleId = typeof modules[number][0];
+export const themeGroups: {title:string;modules:ModuleId[]}[] = [
+ {title:'Território',modules:['population','environment','agriculture']},
+ {title:'Economia e trabalho',modules:['economy','employment','finance','procurement']},
+ {title:'Serviços públicos',modules:['education','health','social','security']},
+ {title:'Dados e metodologia',modules:['catalog','about']},
+];
+export const navigationGroups = themeGroups.map((group,index)=>({
+ ...group,
+ modules:modules.filter(([id])=>(index===0&&id==='overview')||group.modules.includes(id)).map(([id])=>id),
+}));

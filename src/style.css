@@ -34,7 +34,9 @@ a:hover { color: #123e2f; }
 .brand-logo { width: 48px; height: 48px; object-fit: contain; }
 .brand span { max-width: 135px; font-size: 11px; font-weight: 750; letter-spacing: .09em; line-height: 1.5; }
 .side-label { margin: 14px 10px 10px; color: #7a8981; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
-.sidebar nav { display: grid; gap: 3px; }
+.sidebar nav { display: grid; gap: 12px; }
+.nav-group { display: grid; gap: 3px; }
+.nav-group-title { margin: 7px 10px 3px; color: #7a8981; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .sidebar nav a { display: flex; min-height: 42px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; color: #43544a; font-size: 12px; font-weight: 550; line-height: 1.35; text-decoration: none; transition: background .18s ease, color .18s ease; }
 .sidebar nav a:hover { background: #f2f6f2; color: var(--green-dark); }
 .sidebar nav a.selected { color: var(--green-dark); background: #eaf2ec; font-weight: 700; }
