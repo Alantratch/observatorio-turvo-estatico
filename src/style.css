@@ -261,3 +261,143 @@ tbody tr:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 120, 110, 0.4);
 }
+
+/* Harmonização estrutural entre todos os módulos do Observatório */
+.finances-page, .procurement-page, .security-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Padronização dos cards métricos em todos os módulos */
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--apple-radius-lg);
+  box-shadow: var(--apple-subtle-glow);
+  min-height: 140px;
+  transition: transform 200ms var(--apple-spring), box-shadow 200ms var(--apple-spring);
+}
+
+.card:hover {
+  box-shadow: var(--apple-elevated-shadow);
+  border-color: #cfdbd2;
+}
+
+.card:active {
+  transform: scale(0.985);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.card-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--green-dark);
+  margin: 12px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.card-icon {
+  color: var(--green);
+}
+
+/* Padronização de botões de download nos módulos */
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: #f2f7f4;
+  border: 1px solid #d4e2d8;
+  border-radius: var(--apple-radius-sm);
+  text-decoration: none !important;
+  transition: all 180ms ease;
+}
+
+.download-button:hover {
+  background: #e6f0e9;
+  color: var(--green-dark);
+}
+
+.download-button:active {
+  transform: scale(0.98);
+}
+
+/* Padronização de tabelas e wrappers */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th, .data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.data-table thead th {
+  background: #f8faf8;
+  color: #55695d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f6faf7;
+}
+
+/* Padronização de intros e headers entre os módulos */
+.agri-intro, .eco-intro, .emp-intro, .health-intro, .env-intro {
+  border-radius: var(--apple-radius-xl) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--apple-subtle-glow) !important;
+}
+
+/* Harmonização das tags de navegação rápida (pills de salto) */
+.eco-jump button, .emp-jump button, .edu-nav button, .health-nav button, .pop-jump button {
+  border-radius: 999px !important;
+  font-weight: 550 !important;
+  transition: all 150ms ease !important;
+}
+
+.eco-jump button:hover, .emp-jump button:hover, .edu-nav button:hover, .health-nav button:hover, .pop-jump button:hover {
+  background: #eaf2ec !important;
+  color: var(--green-dark) !important;
+}
