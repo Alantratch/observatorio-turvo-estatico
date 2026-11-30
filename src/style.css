@@ -111,6 +111,7 @@ main#content { width: min(100%, 1500px); margin: 0 auto; padding: 26px clamp(22p
 .search:focus-within { border-color: #719b81; box-shadow: 0 0 0 3px rgb(76 128 103 / 12%); }
 .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; }
 .table-wrap { width: 100%; overflow-x: auto; }
+.indicator-table { min-width: 880px; }
 table { width: 100%; border-collapse: collapse; color: #34473c; font-size: 12px; line-height: 1.55; }
 caption { padding: 10px 0; color: #6b7c72; text-align: left; }
 th, td { padding: 12px 10px; border-bottom: 1px solid #e8ede9; text-align: left; vertical-align: top; }
@@ -351,6 +352,7 @@ tbody tr:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: inherit;
   padding: 10px 16px;
   font-size: 12px;
   font-weight: 600;
@@ -358,6 +360,7 @@ tbody tr:hover {
   background: #f2f7f4;
   border: 1px solid #d4e2d8;
   border-radius: var(--apple-radius-sm);
+  cursor: pointer;
   text-decoration: none !important;
   transition: all 180ms ease;
 }

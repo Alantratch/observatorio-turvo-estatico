@@ -1,4 +1,4 @@
-import type { Dataset } from './types';
+import type { Dataset, Indicator } from './types';
 export async function loadData(signal?: AbortSignal): Promise<Dataset> {
  const response = await fetch(`${import.meta.env.BASE_URL}data/indicators.json`, {signal});
  if (!response.ok) throw new Error('Não foi possível carregar o catálogo local.');
@@ -16,3 +16,12 @@ export function formatReference(reference: string): string {
  return reference;
 }
 export const formatCollectionDate=(value: string | null) => value ? formatReference(value.slice(0,10)) : 'Não coletado';
+export function indicatorsCsv(items: Indicator[]): string {
+ const rows=[['Indicador','Fonte','Órgão','Período','Coletado em','Valor','Unidade','Situação','Nota / limitação','Código IBGE','URL'],...items.map(i=>[i.title,i.source,i.agency,formatReference(i.reference),formatCollectionDate(i.collectedAt),i.value??'',i.unit,i.status,i.note??i.methodology??'',i.municipalityCode,i.url])];
+ return '\uFEFF'+rows.map(row=>row.map(value=>{const text=String(value);const safe=typeof value==='string'&&/^\s*[=+\-@]/u.test(value)?`'${text}`:text;return `"${safe.replaceAll('"','""')}"`;}).join(';')).join('\r\n');
+}
+export function downloadIndicatorsCsv(items: Indicator[]): void {
+ const url=URL.createObjectURL(new Blob([indicatorsCsv(items)],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='observatorio-turvo-catalogo.csv';link.click();
+ window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
