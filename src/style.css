@@ -172,3 +172,92 @@ footer a { display: inline-flex; align-items: center; gap: 5px; color: #52685b; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Apple Design & UI/UX Pro Max Enhancements */
+:root {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --apple-radius-sm: 8px;
+  --apple-radius-md: 12px;
+  --apple-radius-lg: 16px;
+  --apple-radius-xl: 20px;
+  --apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --apple-subtle-glow: 0 4px 20px -2px rgba(20, 63, 50, 0.06);
+  --apple-elevated-shadow: 0 12px 32px -4px rgba(20, 63, 50, 0.08), 0 4px 12px -2px rgba(20, 63, 50, 0.03);
+}
+
+body {
+  font-family: var(--apple-font);
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, .indicator strong {
+  letter-spacing: -0.022em;
+}
+
+/* Microinteractions on touch/pointer-down (Apple immediate feedback) */
+button:active, 
+.indicator:active, 
+.panel:active, 
+.sidebar nav a:active,
+.hero a:active, 
+.next > a:active {
+  transform: scale(0.985);
+  transition: transform 120ms var(--apple-spring);
+}
+
+.indicator, .panel, .hero {
+  border-radius: var(--apple-radius-lg);
+  box-shadow: var(--apple-subtle-glow);
+  transition: transform 220ms var(--apple-spring), box-shadow 220ms var(--apple-spring), border-color 220ms ease;
+}
+
+.indicator:hover, .panel:hover {
+  box-shadow: var(--apple-elevated-shadow);
+  border-color: #cfdbd2;
+}
+
+/* Polished Table UI */
+table {
+  border-radius: var(--apple-radius-md);
+  overflow: hidden;
+}
+
+thead th {
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+tbody tr:hover {
+  background-color: #f2f6f3 !important;
+}
+
+/* Search and Form Inputs (macOS/iOS inspired) */
+.search, input[type="text"], input[type="search"], select {
+  border-radius: var(--apple-radius-md);
+  transition: all 180ms ease;
+}
+
+.search:focus-within, input:focus, select:focus {
+  border-color: var(--green) !important;
+  box-shadow: 0 0 0 4px rgba(32, 91, 70, 0.12) !important;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 120, 110, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 120, 110, 0.4);
+}
