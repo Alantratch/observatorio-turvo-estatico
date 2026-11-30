@@ -1719,9 +1719,11 @@
     }
   ],
   "collection": {
-    "attemptedAt": "2026-11-16T19:36:35.044285+00:00",
+    "attemptedAt": "2026-11-30T22:35:38.671539+00:00",
     "lastSuccessAt": "2026-11-16T19:36:35.044285+00:00",
-    "failures": [],
+    "failures": [
+      "HTTPError: HTTP Error 500: Internal Server Error"
+    ],
     "policy": "Preservação integral do último snapshot se qualquer coleta/validação requerida falhar."
   }
 }
