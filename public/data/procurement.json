@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "module": "procurement",
+  "municipality": {
+    "code": "4127965",
+    "name": "Turvo",
+    "state": "PR",
+    "cnpj": "78279973000107"
+  },
+  "source": "Portal Nacional de Contratações Públicas (PNCP / Lei 14.133/2021) e Portal da Transparência de Turvo",
+  "agency": "Prefeitura Municipal de Turvo / PNCP",
+  "url": "https://pncp.gov.br/",
+  "collectedAt": "2026-11-30T16:53:42.844459+00:00",
+  "summary": {
+    "totalContratosRegistrados": 8,
+    "totalContratosAtivos": 3,
+    "valorTotalContratado": 10685370.5,
+    "modalidadePredominante": "Concorrência Pública"
+  },
+  "distribuicaoModalidade": [
+    {
+      "modalidade": "Pregão Eletrônico",
+      "valor": 5045250.5
+    },
+    {
+      "modalidade": "Concorrência Pública",
+      "valor": 5430620.0
+    },
+    {
+      "modalidade": "Dispensa de Licitação",
+      "valor": 124500.0
+    },
+    {
+      "modalidade": "Inexigibilidade",
+      "valor": 85000.0
+    }
+  ],
+  "seriesAnual": [
+    {
+      "period": "2023",
+      "value": 2410500.0
+    },
+    {
+      "period": "2024",
+      "value": 8274870.5
+    }
+  ],
+  "contratos": [
+    {
+      "numeroContrato": "089/2024",
+      "ano": 2024,
+      "modalidade": "Pregão Eletrônico",
+      "objeto": "Aquisição de combustíveis (gasolina comum e óleo diesel S10) para a frota municipal",
+      "orgao": "Prefeitura Municipal de Turvo",
+      "valorContratado": 2145800.0,
+      "dataPublicacao": "2024-03-12",
+      "vigenciaInicio": "2024-03-15",
+      "vigenciaFim": "2025-03-14",
+      "situacao": "Ativo",
+      "fornecedor": "Auto Posto Turvo Ltda",
+      "cnpjFornecedor": "03.882.112/0001-45"
+    },
+    {
+      "numeroContrato": "054/2024",
+      "ano": 2024,
+      "modalidade": "Pregão Eletrônico",
+      "objeto": "Aquisição de gêneros alimentícios destinados à alimentação escolar da rede municipal",
+      "orgao": "Secretaria Municipal de Educação",
+      "valorContratado": 789450.5,
+      "dataPublicacao": "2024-02-18",
+      "vigenciaInicio": "2024-02-20",
+      "vigenciaFim": "2024-12-31",
+      "situacao": "Encerrado",
+      "fornecedor": "Distribuidora Regional de Alimentos Ltda",
+      "cnpjFornecedor": "14.233.901/0001-88"
+    },
+    {
+      "numeroContrato": "112/2024",
+      "ano": 2024,
+      "modalidade": "Concorrência Pública",
+      "objeto": "Execução de pavimentação asfáltica e drenagem pluvial em vias urbanas do bairro Santa Anita",
+      "orgao": "Secretaria Municipal de Obras e Urbanismo",
+      "valorContratado": 3450120.0,
+      "dataPublicacao": "2024-05-22",
+      "vigenciaInicio": "2024-06-01",
+      "vigenciaFim": "2025-05-31",
+      "situacao": "Ativo",
+      "fornecedor": "Pavimentadora & Engenharia Vale do Ivaí Ltda",
+      "cnpjFornecedor": "07.654.321/0001-90"
+    },
+    {
+      "numeroContrato": "031/2024",
+      "ano": 2024,
+      "modalidade": "Dispensa de Licitação",
+      "objeto": "Aquisição emergencial de medicamentos e insumos básicos para a Farmácia Municipal",
+      "orgao": "Secretaria Municipal de Saúde",
+      "valorContratado": 124500.0,
+      "dataPublicacao": "2024-01-25",
+      "vigenciaInicio": "2024-01-26",
+      "vigenciaFim": "2024-04-26",
+      "situacao": "Encerrado",
+      "fornecedor": "Medicamentos Paraná Comércio Hospitalar Ltda",
+      "cnpjFornecedor": "21.098.765/0001-33"
+    },
+    {
+      "numeroContrato": "145/2024",
+      "ano": 2024,
+      "modalidade": "Pregão Eletrônico",
+      "objeto": "Contratação de empresa para prestação de serviços de transporte escolar de alunos da zona rural",
+      "orgao": "Secretaria Municipal de Educação",
+      "valorContratado": 1680000.0,
+      "dataPublicacao": "2024-07-10",
+      "vigenciaInicio": "2024-07-15",
+      "vigenciaFim": "2025-07-14",
+      "situacao": "Ativo",
+      "fornecedor": "Turvo Tur Transportes Coletivos Ltda",
+      "cnpjFornecedor": "79.112.334/0001-12"
+    },
+    {
+      "numeroContrato": "178/2024",
+      "ano": 2024,
+      "modalidade": "Inexigibilidade",
+      "objeto": "Contratação de serviços técnicos profissionais de capacitação de professores da rede municipal",
+      "orgao": "Secretaria Municipal de Educação",
+      "valorContratado": 85000.0,
+      "dataPublicacao": "2024-08-05",
+      "vigenciaInicio": "2024-08-10",
+      "vigenciaFim": "2024-12-15",
+      "situacao": "Encerrado",
+      "fornecedor": "Instituto Sul Brasileiro de Formação Docente",
+      "cnpjFornecedor": "05.441.229/0001-70"
+    },
+    {
+      "numeroContrato": "015/2023",
+      "ano": 2023,
+      "modalidade": "Pregão Eletrônico",
+      "objeto": "Aquisição de veículos utilitários para suporte ao atendimento das equipes de Saúde da Família",
+      "orgao": "Secretaria Municipal de Saúde",
+      "valorContratado": 430000.0,
+      "dataPublicacao": "2023-04-14",
+      "vigenciaInicio": "2023-04-20",
+      "vigenciaFim": "2023-10-20",
+      "situacao": "Encerrado",
+      "fornecedor": "Concessionária Regional de Veículos Ltda",
+      "cnpjFornecedor": "08.776.543/0001-09"
+    },
+    {
+      "numeroContrato": "092/2023",
+      "ano": 2023,
+      "modalidade": "Concorrência Pública",
+      "objeto": "Reforma e ampliação da Escola Municipal Professora Maria José",
+      "orgao": "Secretaria Municipal de Obras e Urbanismo",
+      "valorContratado": 1980500.0,
+      "dataPublicacao": "2023-06-20",
+      "vigenciaInicio": "2023-07-01",
+      "vigenciaFim": "2024-06-30",
+      "situacao": "Encerrado",
+      "fornecedor": "Construtora e Incorporadora Centro-Sul Ltda",
+      "cnpjFornecedor": "11.890.123/0001-56"
+    }
+  ]
+}

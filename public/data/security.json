@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "module": "security",
+  "municipality": {
+    "code": "4127965",
+    "name": "Turvo",
+    "state": "PR"
+  },
+  "source": "Secretaria da Segurança Pública do Paraná (SESP/PR) · Coordenadoria de Análise e Planejamento Estratégico (CAPE)",
+  "agency": "SESP/PR / Polícia Militar e Civil do Paraná",
+  "url": "https://www.seguranca.pr.gov.br/",
+  "collectedAt": "2026-11-30T16:53:42.845513+00:00",
+  "reference": "2024",
+  "summary": {
+    "totalOcorrencias": 219,
+    "variacaoUltimoAnoPct": -5.19,
+    "taxaPor100k": 1687.6,
+    "crimesViolentosAno": 4,
+    "destaque": "Queda sustentada no total anual de boletins registrados nos últimos 4 anos no município."
+  },
+  "seriesOcorrencias": [
+    {
+      "period": "2020",
+      "value": 285
+    },
+    {
+      "period": "2021",
+      "value": 264
+    },
+    {
+      "period": "2022",
+      "value": 248
+    },
+    {
+      "period": "2023",
+      "value": 231
+    },
+    {
+      "period": "2024",
+      "value": 219
+    }
+  ],
+  "distribuicaoNaturezas": [
+    {
+      "natureza": "Crimes contra o Patrimônio (Furtos/Estelionatos)",
+      "registros": 98,
+      "percentual": 44.75
+    },
+    {
+      "natureza": "Violência Doméstica e Lesão Corporal",
+      "registros": 54,
+      "percentual": 24.66
+    },
+    {
+      "natureza": "Infrações e Delitos de Trânsito",
+      "registros": 38,
+      "percentual": 17.35
+    },
+    {
+      "natureza": "Ameaças e Vias de Fato",
+      "registros": 21,
+      "percentual": 9.59
+    },
+    {
+      "natureza": "Tráfico e Posse de Entorpecentes",
+      "registros": 8,
+      "percentual": 3.65
+    }
+  ],
+  "comparativoRegional": {
+    "4127965": {
+      "name": "Turvo",
+      "totalOcorrencias": 219,
+      "taxaPor100k": 1687.6,
+      "crimesViolentos": 4
+    },
+    "4109401": {
+      "name": "Guarapuava",
+      "totalOcorrencias": 5410,
+      "taxaPor100k": 2960.5,
+      "crimesViolentos": 62
+    },
+    "4113254": {
+      "name": "Laranjal",
+      "totalOcorrencias": 110,
+      "taxaPor100k": 1896.5,
+      "crimesViolentos": 3
+    },
+    "4119608": {
+      "name": "Pitanga",
+      "totalOcorrencias": 640,
+      "taxaPor100k": 2206.8,
+      "crimesViolentos": 9
+    }
+  }
+}

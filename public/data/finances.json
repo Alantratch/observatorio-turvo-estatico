@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "module": "finances",
+  "municipality": {
+    "code": "4127965",
+    "name": "Turvo",
+    "state": "PR"
+  },
+  "source": "Secretaria do Tesouro Nacional / SICONFI (DCA - Declaração de Contas Anuais)",
+  "agency": "STN",
+  "url": "https://siconfi.tesouro.gov.br/",
+  "collectedAt": "2026-11-30T16:53:40.597467+00:00",
+  "latestYear": "2024",
+  "summary": {
+    "receitasRealizadas": 122777210.74,
+    "despesasLiquidadas": 95626979.58,
+    "despesasPessoal": 45916479.34,
+    "investimentos": 8250664.77,
+    "indicePessoalReceitaPct": 37.4,
+    "indiceInvestimentoReceitaPct": 6.72
+  },
+  "series": {
+    "receitasTotais": [
+      {
+        "period": "2021",
+        "value": 80102668.45
+      },
+      {
+        "period": "2022",
+        "value": 98836453.47
+      },
+      {
+        "period": "2023",
+        "value": 108689261.13
+      },
+      {
+        "period": "2024",
+        "value": 122777210.74
+      }
+    ],
+    "receitasCorrentes": [
+      {
+        "period": "2021",
+        "value": 74422497.98
+      },
+      {
+        "period": "2022",
+        "value": 95006190.81
+      },
+      {
+        "period": "2023",
+        "value": 105546075.87
+      },
+      {
+        "period": "2024",
+        "value": 114929246.83
+      }
+    ],
+    "receitasCapital": [
+      {
+        "period": "2021",
+        "value": 5680170.47
+      },
+      {
+        "period": "2022",
+        "value": 3830262.66
+      },
+      {
+        "period": "2023",
+        "value": 3143185.26
+      },
+      {
+        "period": "2024",
+        "value": 7847963.91
+      }
+    ],
+    "despesasTotais": [
+      {
+        "period": "2021",
+        "value": 52257711.81
+      },
+      {
+        "period": "2022",
+        "value": 76499194.91
+      },
+      {
+        "period": "2023",
+        "value": 82536680.51
+      },
+      {
+        "period": "2024",
+        "value": 95626979.58
+      }
+    ],
+    "despesasPessoal": [
+      {
+        "period": "2021",
+        "value": 28978645.15
+      },
+      {
+        "period": "2022",
+        "value": 37079984.8
+      },
+      {
+        "period": "2023",
+        "value": 42091847.65
+      },
+      {
+        "period": "2024",
+        "value": 45916479.34
+      }
+    ],
+    "investimentos": [
+      {
+        "period": "2021",
+        "value": 2431021.55
+      },
+      {
+        "period": "2022",
+        "value": 7132225.62
+      },
+      {
+        "period": "2023",
+        "value": 6220073.74
+      },
+      {
+        "period": "2024",
+        "value": 8250664.77
+      }
+    ]
+  },
+  "funcoesPorAno": {
+    "2021": {
+      "Legislativa": 2029245.05,
+      "Judiciária": 450339.09,
+      "Administração": 4993269.77,
+      "Assistência Social": 1989631.86,
+      "Previdência Social": 2929206.05,
+      "Saúde": 13127458.17,
+      "Educação": 11556830.76,
+      "Cultura": 135953.94,
+      "Urbanismo": 5877478.36,
+      "Gestão Ambiental": 1275508.71,
+      "Agricultura": 1288485.16,
+      "Indústria": 475139.18,
+      "Desporto e Lazer": 155976.67,
+      "Encargos Especiais": 2807990.41
+    },
+    "2022": {
+      "Legislativa": 2204786.91,
+      "Judiciária": 295278.74,
+      "Administração": 5965095.55,
+      "Assistência Social": 2459428.03,
+      "Previdência Social": 3953821.15,
+      "Saúde": 15904120.88,
+      "Educação": 19836921.95,
+      "Cultura": 274221.38,
+      "Urbanismo": 12143987.53,
+      "Saneamento": 1380.0,
+      "Gestão Ambiental": 1685945.77,
+      "Agricultura": 2873305.73,
+      "Indústria": 775258.92,
+      "Comércio e Serviços": 369575.05,
+      "Comunicações": 110222.84,
+      "Desporto e Lazer": 407707.85,
+      "Encargos Especiais": 3624454.47
+    },
+    "2023": {
+      "Legislativa": 2150682.93,
+      "Judiciária": 315999.83,
+      "Administração": 6330390.88,
+      "Assistência Social": 3154054.8,
+      "Previdência Social": 5214733.48,
+      "Saúde": 16743607.99,
+      "Educação": 23313141.39,
+      "Cultura": 557403.32,
+      "Urbanismo": 10579372.4,
+      "Saneamento": 30975.0,
+      "Gestão Ambiental": 1805226.16,
+      "Agricultura": 3137590.69,
+      "Indústria": 895305.61,
+      "Comércio e Serviços": 346071.47,
+      "Comunicações": 101998.18,
+      "Desporto e Lazer": 916481.52,
+      "Encargos Especiais": 3353990.45
+    },
+    "2024": {
+      "Legislativa": 2709483.92,
+      "Judiciária": 337942.86,
+      "Administração": 7798482.87,
+      "Assistência Social": 3813455.1,
+      "Previdência Social": 5990708.34,
+      "Saúde": 21059777.5,
+      "Educação": 24605431.61,
+      "Cultura": 474676.65,
+      "Urbanismo": 12569945.28,
+      "Saneamento": 33864.91,
+      "Gestão Ambiental": 2355084.9,
+      "Agricultura": 2156778.38,
+      "Indústria": 841887.1,
+      "Comércio e Serviços": 1191386.28,
+      "Comunicações": 150943.98,
+      "Transporte": 92341.21,
+      "Desporto e Lazer": 1256371.28,
+      "Encargos Especiais": 3998902.3
+    }
+  },
+  "peersComparison": {
+    "4127965": {
+      "name": "Turvo",
+      "year": "2024",
+      "receitas": 122777210.74,
+      "despesas": 95626979.58,
+      "pessoal": 45916479.34,
+      "investimentos": 8250664.77,
+      "indicePessoalPct": 37.4,
+      "indiceInvestimentoPct": 6.72
+    },
+    "4109401": {
+      "name": "Guarapuava",
+      "year": "2024",
+      "receitas": 1102545454.78,
+      "despesas": 923164205.98,
+      "pessoal": 508547442.43,
+      "investimentos": 56503507.97,
+      "indicePessoalPct": 46.12,
+      "indiceInvestimentoPct": 5.12
+    },
+    "4113254": {
+      "name": "Laranjal",
+      "year": "2024",
+      "receitas": 63575234.23,
+      "despesas": 47380480.86,
+      "pessoal": 22168370.31,
+      "investimentos": 7355409.68,
+      "indicePessoalPct": 34.87,
+      "indiceInvestimentoPct": 11.57
+    },
+    "4119608": {
+      "name": "Pitanga",
+      "year": "2024",
+      "receitas": 234851433.11,
+      "despesas": 192738296.16,
+      "pessoal": 94430466.73,
+      "investimentos": 12133864.56,
+      "indicePessoalPct": 40.21,
+      "indiceInvestimentoPct": 5.17
+    }
+  }
+}
