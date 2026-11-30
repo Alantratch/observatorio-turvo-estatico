@@ -1,9 +1,18 @@
 import type { Dataset, Indicator } from './types';
 export async function loadData(signal?: AbortSignal): Promise<Dataset> {
- const response = await fetch(`${import.meta.env.BASE_URL}data/indicators.json`, {signal});
+ const [response, statusResponse] = await Promise.all([
+  fetch(`${import.meta.env.BASE_URL}data/indicators.json`, {signal}),
+  fetch(`${import.meta.env.BASE_URL}data/module-status.json`, {signal}).catch(() => null),
+ ]);
  if (!response.ok) throw new Error('Não foi possível carregar o catálogo local.');
  const data = await response.json() as Dataset;
  if(data.schemaVersion !== 1 || !Array.isArray(data.indicators)) throw new Error('Formato de dados incompatível.');
+ if (statusResponse?.ok) {
+  try {
+   const status = await statusResponse.json();
+   if (status?.schemaVersion === 1 && status.modules && typeof status.modules === 'object') data.moduleStatus = status.modules;
+  } catch { /* Metadados opcionais não podem impedir o carregamento do catálogo. */ }
+ }
  return data;
 }
 export const format = (value: number | null, unit: string) => value === null ? '—' : new Intl.NumberFormat('pt-BR', {maximumFractionDigits: unit === 'pessoas' ? 0 : 2, ...(unit === 'R$' ? {style:'currency',currency:'BRL'} : {})}).format(value);

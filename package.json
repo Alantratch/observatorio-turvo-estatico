@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "python3 scripts/check_social_privacy.py && tsc --noEmit && vite build",
+    "dev": "node scripts/build-module-status.mjs && vite --host 0.0.0.0",
+    "build": "python3 scripts/check_social_privacy.py && node scripts/build-module-status.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node scripts/test.mjs",
     "data:update": "python3 scripts/etl.py"
