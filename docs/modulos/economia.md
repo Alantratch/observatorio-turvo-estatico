@@ -47,7 +47,7 @@ Os números abaixo documentam o resultado do ETL; não são constantes usadas pa
 | --- | --- | --- |
 | PIB | 2023 | R$ 697.870.000,00 |
 | PIB per capita | 2023 | R$ 49.038,74 |
-| Variação nominal do PIB | 2022 → 2023 | 10,156836994336448% (interface: 10,16%) |
+| Variação nominal do PIB (sem descontar inflação) | 2022 → 2023 | 10,156836994336448% (interface: 10,16%) |
 | VAB total | 2021 | R$ 549.820.000,00 |
 | VAB Agropecuária | 2021 | R$ 162.255.000,00; 29,51% do VAB |
 | VAB Indústria | 2021 | R$ 186.098.000,00; 33,85% do VAB |

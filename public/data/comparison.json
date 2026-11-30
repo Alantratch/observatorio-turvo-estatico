@@ -188,7 +188,7 @@
       },
       {
         "id": "gdp-nominal-change",
-        "title": "Variação nominal do PIB",
+        "title": "Variação nominal do PIB (sem descontar inflação)",
         "value": 5.174742783846731,
         "unit": "%",
         "reference": "2023",
@@ -488,7 +488,7 @@
       },
       {
         "id": "gdp-nominal-change",
-        "title": "Variação nominal do PIB",
+        "title": "Variação nominal do PIB (sem descontar inflação)",
         "value": 5.633776115985811,
         "unit": "%",
         "reference": "2023",
@@ -788,7 +788,7 @@
       },
       {
         "id": "gdp-nominal-change",
-        "title": "Variação nominal do PIB",
+        "title": "Variação nominal do PIB (sem descontar inflação)",
         "value": 12.957178478517228,
         "unit": "%",
         "reference": "2023",

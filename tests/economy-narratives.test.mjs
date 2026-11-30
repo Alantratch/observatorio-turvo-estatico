@@ -17,6 +17,10 @@ test('nominal description states base periods and current-price limitation',()=>
  assert.match(narratives(official).change,/2022 e 2023, o PIB nominal aumentou 10,16%/);
  assert.match(narratives(official).change,/não representam crescimento econômico real/);
 });
+test('nominal GDP summary explicitly says it is not inflation-adjusted',()=>{
+ assert.match(official.summary['gdp-nominal-change'].title,/sem descontar inflação/i);
+ assert.match(official.summary['gdp-nominal-change'].concept,/sem descontar inflação/i);
+});
 test('decline, stability and absent base are described without causation',()=>{
  const data=structuredClone(official);
  data.gdp.latest.nominalChange=-5;assert.match(narratives(data).change,/PIB nominal diminuiu 5%/);
