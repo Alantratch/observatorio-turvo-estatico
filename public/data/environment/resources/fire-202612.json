@@ -1,0 +1,33 @@
+{
+  "data": {
+    "observations": [],
+    "availableThrough": "2026-12-03",
+    "reference": "202612",
+    "coverage": "monthly-export",
+    "satellite": "AQUA_M-T"
+  },
+  "source": {
+    "id": "fire-202612",
+    "agency": "INPE",
+    "dataset": "Programa Queimadas — satélite de referência",
+    "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv",
+    "reference": "202612",
+    "collectedAt": "2026-12-04T06:58:44.937773+00:00",
+    "unit": "focos de calor",
+    "municipalityCodes": [
+      "4127965",
+      "4109401",
+      "4119608",
+      "4113254"
+    ],
+    "satellite": "AQUA_M-T",
+    "catalogUrl": "https://data.inpe.br/queimadas/pages/secao_downloads/dados-abertos/",
+    "transformation": "Filtro código IBGE (mensal) ou nome+UF (anual de referência); somente AQUA_M-T; deduplicação pelo ID oficial; UTC.",
+    "sha256": "3606ebf877f0bfab3124a2f9fc9927ba748ac95dd9afcfef35d1ba6c4d61a04d"
+  },
+  "http": {
+    "ETag": "\"7968bc-661c8880a6500\"",
+    "Last-Modified": "Fri, 04 Dec 2026 05:56:04 GMT",
+    "Content-Length": "7956668"
+  }
+}
