@@ -1,0 +1,89 @@
+/* Interface guidance: hierarchy, system typography, restrained surfaces,
+   clear focus and semantic color. See docs/identidade-visual.md. */
+.app main .module-sections {
+  position: sticky;
+  z-index: 5;
+  top: 58px;
+  margin: 16px 0 22px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .97);
+}
+.module-sections ul {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-border) transparent;
+}
+.module-sections li { flex: 0 0 auto; display: flex; }
+.app main .module-sections button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 45px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.app main .module-sections button:hover { color: var(--brand-deep); background: var(--surface-tint); }
+.app main .module-sections button[aria-current="location"] { color: var(--sapphire-royal); border-bottom-color: var(--sapphire-mid); }
+.app main .module-sections button:focus-visible { outline: 2px solid var(--sapphire-mid); outline-offset: -4px; border-radius: 6px; }
+.app main .module-sections button:active { transform: none; }
+.collection-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  margin: 12px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.collection-note > svg { flex: none; color: var(--sapphire-mid); margin-top: 2px; }
+.collection-note p, .collection-note ul { margin: 0; }
+.collection-note details { margin-top: 4px; }
+.collection-note summary { color: var(--sapphire-mid); cursor: pointer; }
+.collection-note ul { margin-top: 6px; overflow-wrap: anywhere; }
+.app main :is(.eco-intro, .pop-intro, .emp-intro, .edu-intro, .health-intro, .env-intro, .agri-intro) {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  padding: clamp(17px, 2vw, 26px);
+}
+.app main :is(.eco-intro, .pop-intro, .emp-intro, .edu-intro, .health-intro, .env-intro, .agri-intro) h2 {
+  font-family: inherit;
+  color: var(--ink);
+  letter-spacing: -.035em;
+}
+.app main :is(.eco-intro, .pop-intro, .emp-intro, .edu-intro, .health-intro, .env-intro, .agri-intro) :is(p,.eyebrow) { color: var(--muted); }
+.app main .notice[role="alert"] { border-color: #e8ccd0; background: #fdf3f4; color: #752d3d; }
+@media (max-width: 780px) {
+  .app main .module-sections { top: 56px; margin: 12px 0 16px; padding: 0 4px; }
+  .app main .module-sections button { padding: 0 10px; }
+}
+.app main .module-sections:has(.module-section-action) { display: flex; align-items: center; justify-content: space-between; }
+.module-sections > ul { min-width: 0; }
+.module-section-action { flex: 0 0 auto; padding: 0 2px 0 8px; }
+.module-section-action .eco-download { min-height: 40px; padding: 6px 9px; background: transparent; border: 0; color: var(--sapphire-mid); font-size: 12px; }
+.module-section-action .eco-download:hover { background: var(--surface-tint); }
+@media (max-width: 780px) {
+  .app main .module-sections:has(.module-section-action) { display: block; }
+  .module-section-action { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); padding: 0 4px; }
+}

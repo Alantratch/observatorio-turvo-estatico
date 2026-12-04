@@ -1,5 +1,6 @@
+import {CollectionNote} from '../../components/CollectionNote';
+import {ModuleSectionNav} from '../../components/ModuleSectionNav';
 import {useEffect,useState} from 'react';
-import {ChartNoAxesCombined} from 'lucide-react';
 import type {EconomyData} from './types';
 import {loadEconomy,narratives,currency,compactCurrency,percent,collectedDate} from './data';
 import {Summary,Section,SourceNote,DownloadLink,HistoryTable,EconomyComparison,Methodology} from './EconomyComponents';
@@ -12,11 +13,10 @@ export default function EconomyPage({comparisonOnly=false}:{comparisonOnly?:bool
  if(!data)return <div role="status" className="loading">Carregando o retrato econômico…<div className="skeleton"/></div>;
  const structure=data.sectorComposition.series.at(-1)!,tax=data.taxes.latest,text=narratives(data);
  const source=(id:string)=>data.sources.find(s=>s.id===id)!;
- const warning=data.collection.failures.length>0&&<div className="notice" role="status">A última coleta falhou. Exibimos os dados validados em {collectedDate(data.collection.lastSuccessAt)}.<details><summary>Relatório da tentativa · {collectedDate(data.collection.attemptedAt)}</summary>{data.collection.failures.map(f=><p key={f}>{f}</p>)}</details></div>;
+ const warning=<CollectionNote validated={collectedDate(data.collection.lastSuccessAt)} attempted={collectedDate(data.collection.attemptedAt)} failures={data.collection.failures}/>;
  if(comparisonOnly)return <div className="economy-page">{warning}<EconomyComparison data={data}/></div>;
  return <div className="economy-page">
-  <div className="eco-intro"><div><span className="eyebrow"><ChartNoAxesCombined size={14}/> ECONOMIA EM NÚMEROS</span><h2>A produção do território.<br/>A estrutura da economia.</h2><p>PIB municipal, atividades econômicas e comparação regional, com os anos e conceitos de cada fonte.</p></div><DownloadLink path="economy.json">Baixar dados de Economia</DownloadLink></div>
-  <nav className="eco-jump" aria-label="Seções de Economia">{[['eco-summary','Panorama'],['eco-history','PIB histórico'],['eco-capita','Por habitante'],['eco-sectors','Atividades'],['eco-structure','Estrutura no tempo'],['eco-comparison','Comparação'],['eco-sources','Fontes']].map(([id,label])=><button key={id} onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}>{label}</button>)}</nav>
+  <ModuleSectionNav label="Seções de Economia" action={<DownloadLink path="economy.json">Baixar dados de Economia</DownloadLink>} items={[['eco-summary','Panorama'],['eco-history','PIB histórico'],['eco-capita','Por habitante'],['eco-sectors','Atividades'],['eco-structure','Estrutura no tempo'],['eco-comparison','Comparação'],['eco-sources','Fontes']]}/>
   {warning}
   <section id="eco-summary"><div className="section-title"><h2>Economia em números</h2><span>PIB: {data.gdp.latest.period} · Estrutura: {structure.period}</span></div><Summary data={data}/><p className="eco-callout">O PIB municipal possui resultado mais recente que a abertura por atividade econômica. Os cards mantêm suas próprias referências.</p></section>
   <Section id="eco-history" number="01" title="Evolução do PIB" description={`Produto Interno Bruto de Turvo · ${data.gdp.series[0].period}–${data.gdp.latest.period} · valores a preços correntes em R$.`}>
