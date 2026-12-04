@@ -14,10 +14,13 @@ export function summarizeModule(snapshot) {
   const dates = [snapshot?.collectedAt, snapshot?.collection?.lastSuccessAt, ...sources.map(source => source?.collectedAt)]
     .filter(value => typeof value === 'string' && Number.isFinite(Date.parse(value)));
   const lastCollectedAt = dates.reduce((latest, value) => !latest || Date.parse(value) > Date.parse(latest) ? value : latest, null);
+  const attemptedAt = snapshot?.collection?.attemptedAt;
+  const lastAttemptedAt = typeof attemptedAt === 'string' && Number.isFinite(Date.parse(attemptedAt)) ? attemptedAt : null;
   const hasContent = Boolean(snapshot?.collectedAt || sources.length || Object.keys(snapshot?.summary ?? {}).length);
   return {
     status: lastCollectedAt && hasContent ? 'available' : 'building',
     lastCollectedAt: lastCollectedAt && hasContent ? lastCollectedAt : null,
+    lastAttemptedAt,
     collectionFailed: Array.isArray(snapshot?.collection?.failures) && snapshot.collection.failures.length > 0,
   };
 }
