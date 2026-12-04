@@ -55,7 +55,7 @@
 .turvo-metric-measure { margin: 0; color: #2b3f48; min-height: 2.7em; font-size: 14px; line-height: 1.36; }
 .turvo-metric-period { margin: 9px 0 2px; color: var(--sapphire-mid); font-size: 12px; }
 .turvo-no-metric { min-height: 4.2em; color: var(--muted); font-size: 14px; }
-.turvo-metric-notice { color: #684b27; font-size: 12px; margin-bottom: 0; }
+.turvo-metric-notice { color: var(--muted); font-size: 12px; margin-bottom: 0; }
 .turvo-metric-actions { display: grid; gap: 1px; margin-top: 4px; }
 .turvo-metric-actions a, .turvo-theme a { color: var(--sapphire-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; font-size: 13px; font-weight: 650; }
 .turvo-metric-actions a { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; justify-self: start; }

@@ -203,7 +203,7 @@ export function Trend({
               {breakAt && (
                 <ReferenceLine
                   x={breakAt}
-                  stroke="#b77838"
+                  stroke="#5275a5"
                   strokeDasharray="4 4"
                 />
               )}

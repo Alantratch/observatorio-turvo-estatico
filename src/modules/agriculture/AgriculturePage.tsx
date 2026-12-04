@@ -1,3 +1,4 @@
+import {ModuleSectionNav} from '../../components/ModuleSectionNav';
 import { useEffect, useState } from "react";
 import type { AgricultureData, ProductBlock } from "./types";
 import {
@@ -308,8 +309,7 @@ function Content({ data }: { data: AgricultureData }) {
           </article>
         ))}
       </div>
-      <nav className="agri-jump" aria-label="Seções da Agropecuária">
-        {[
+      <ModuleSectionNav label="Seções da Agropecuária" items={[
           ["agri-crops", "Culturas"],
           ["agri-history", "Histórico"],
           ["agri-mate", "Erva-mate"],
@@ -318,19 +318,7 @@ function Content({ data }: { data: AgricultureData }) {
           ["agri-census", "Censo"],
           ["agri-comparison", "Comparação"],
           ["agri-sources", "Fontes"],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() =>
-              document
-                .getElementById(id)
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+        ]}/>
       <Crops data={data} />
       <Section
         id="agri-mate"

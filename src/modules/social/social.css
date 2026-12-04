@@ -44,8 +44,8 @@
   line-height: 1.4;
 }
 .social-status.derived {
-  background: #fff3df;
-  color: #795726;
+  background: var(--sapphire-wash);
+  color: var(--sapphire-deep);
 }
 .social-status.suppressed,
 .social-status.unavailable {

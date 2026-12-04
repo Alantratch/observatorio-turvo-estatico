@@ -1,3 +1,4 @@
+import {ModuleSectionNav} from '../../components/ModuleSectionNav';
 import {municipalityRow} from '../../lib/municipality-theme';
 import { useEffect, useState } from "react";
 import { Download, Leaf, ExternalLink } from "lucide-react";
@@ -150,8 +151,7 @@ export default function EnvironmentPage() {
           <Download size={17} /> Baixar dados de Meio Ambiente
         </a>
       </section>
-      <nav className="env-nav" aria-label="Seções de Meio Ambiente">
-        {[
+      <ModuleSectionNav label="Seções de Meio Ambiente" items={[
           ["env-cover", "Cobertura"],
           ["env-vegetation", "Vegetação"],
           ["env-change", "Mudanças"],
@@ -160,21 +160,7 @@ export default function EnvironmentPage() {
           ["env-protection", "Proteção"],
           ["env-comparison", "Comparação"],
           ["env-method", "Fontes"],
-        ].map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              document
-                .getElementById(id)
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+        ]}/>
       <div className="env-cards">
         {[
           ["native", "Vegetação nativa"],

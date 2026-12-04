@@ -91,7 +91,7 @@ main#content { width: min(100%, 1500px); margin: 0 auto; padding: 26px clamp(22p
 .unit { color: var(--sapphire-mid); font-size: 11px; }
 .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; color: var(--sapphire-mid); font-size: 10px; }
 .badge { display: inline-flex; align-items: center; width: fit-content; padding: 4px 7px; border-radius: 99px; background: var(--sapphire-wash); color: var(--sapphire-mid); font-size: 9px; font-weight: 650; white-space: nowrap; }
-.badge.mock { background: #faf2e2; color: #846121; }
+.badge.mock { background: var(--sapphire-wash); color: var(--sapphire-royal); }
 .badge.pending { background: var(--sapphire-wash); color: var(--sapphire-mid); }
 .chart-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 16px; }
 .panel { min-width: 0; margin: 16px 0; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgb(9 23 71 / 3%); }
@@ -135,7 +135,7 @@ tbody tr:hover { background: var(--surface-tint); }
 .skeleton { width: 100%; height: 90px; margin-top: 18px; border-radius: 12px; background: linear-gradient(90deg,var(--sapphire-wash) 25%,var(--surface-tint) 45%,var(--sapphire-wash) 65%); background-size: 300% 100%; animation: shimmer 1.5s ease-in-out infinite; }
 @keyframes shimmer { to { background-position: -150% 0; } }
 .empty { padding: 15px 0; color: var(--sapphire-mid); font-size: 12px; }
-.notice { margin: 18px 0; padding: 13px 16px; border: 1px solid #eadfbe; border-radius: 10px; background: #fbf7eb; color: #705d32; font-size: 12px; line-height: 1.6; }
+.notice { margin: 18px 0; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-tint); color: var(--ink); font-size: 12px; line-height: 1.6; }
 footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 32px; padding: 18px 0 4px; border-top: 1px solid var(--line); color: var(--sapphire-mid); font-size: 10px; }
 footer b { padding: 0 5px; color: var(--sapphire-sky); }
 footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--sapphire-mid); text-decoration: none; }
@@ -189,7 +189,7 @@ footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--sap
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Apple Design & UI/UX Pro Max Enhancements */
+/* Tipografia de sistema e superfícies comuns. */
 :root {
   --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
   --apple-radius-sm: 8px;
@@ -210,10 +210,8 @@ h1, h2, h3, .indicator strong {
   letter-spacing: -0.022em;
 }
 
-/* Microinteractions on touch/pointer-down (Apple immediate feedback) */
+/* Feedback apenas em controles acionáveis. */
 button:active, 
-.indicator:active, 
-.panel:active, 
 .sidebar nav a:active,
 .hero a:active, 
 .next > a:active {
@@ -227,7 +225,7 @@ button:active,
   transition: transform 220ms var(--apple-spring), box-shadow 220ms var(--apple-spring), border-color 220ms ease;
 }
 
-.indicator:hover, .panel:hover {
+.indicator:hover {
   box-shadow: var(--apple-elevated-shadow);
   border-color: var(--brand-border);
 }
@@ -240,7 +238,7 @@ table {
 
 thead th {
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 tbody tr {
@@ -399,23 +397,4 @@ tbody tr:hover {
 
 .data-table tbody tr:hover {
   background-color: var(--surface-tint);
-}
-
-/* Padronização de intros e headers entre os módulos */
-.agri-intro, .eco-intro, .emp-intro, .health-intro, .env-intro {
-  border-radius: var(--apple-radius-xl) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: var(--apple-subtle-glow) !important;
-}
-
-/* Harmonização das tags de navegação rápida (pills de salto) */
-.eco-jump button, .emp-jump button, .edu-nav button, .health-nav button, .pop-jump button {
-  border-radius: 999px !important;
-  font-weight: 550 !important;
-  transition: all 150ms ease !important;
-}
-
-.eco-jump button:hover, .emp-jump button:hover, .edu-nav button:hover, .health-nav button:hover, .pop-jump button:hover {
-  background: var(--sapphire-wash) !important;
-  color: var(--brand-deep) !important;
 }

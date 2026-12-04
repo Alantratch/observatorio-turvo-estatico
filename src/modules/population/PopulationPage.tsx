@@ -1,3 +1,4 @@
+import {ModuleSectionNav} from '../../components/ModuleSectionNav';
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Users, Info } from 'lucide-react';
 import type { PopulationData } from './types';
@@ -15,7 +16,7 @@ export default function PopulationPage() {
   const growth=data.growth;
   return <div className="population-page">
     <div className="pop-intro"><div><span className="eyebrow"><Users size={13}/> POPULAÇÃO E TERRITÓRIO</span><h2>As pessoas que formam Turvo.</h2><p>{texts.estimate}</p></div><DownloadLink path="population.json">Baixar dados de População</DownloadLink></div>
-    <nav className="pop-jump" aria-label="Seções de População">{[['pop-current','Retrato atual'],['pop-history','Evolução'],['pop-age','Idade'],['pop-profile','Perfil'],['pop-race','Cor ou raça'],['pop-place','Urbano / rural'],['pop-homes','Domicílios'],['pop-territory','Território'],['pop-sources','Fontes']].map(([id,label])=><button key={id} onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}>{label}</button>)}</nav>
+    <ModuleSectionNav label="Seções de População" items={[['pop-current','Retrato atual'],['pop-history','Evolução'],['pop-age','Idade'],['pop-profile','Perfil'],['pop-race','Cor ou raça'],['pop-place','Urbano / rural'],['pop-homes','Domicílios'],['pop-territory','Território'],['pop-sources','Fontes']]}/>
     {data.collection.failures.length>0&&<div className="notice" role="status">A última coleta teve falha. Exibimos o último snapshot validado, de {date(data.collection.lastSuccessAt)}. Tentativa: {date(data.collection.attemptedAt)}.<details><summary>Ver relatório</summary>{data.collection.failures.map(f=><p key={f}>{f}</p>)}</details></div>}
     <section id="pop-current" className="pop-current"><div className="section-title"><h2>Retrato atual</h2><span>Referências distintas, conceitos identificados</span></div><div className="cards">{['population-estimate','population-census','population-density','territorial-area'].map(id=><MetricCard key={id} metric={data.summary[id]} source={source([data.summary[id].sourceId])[0]}/>)}</div><p className="pop-callout"><Info size={16}/> Censo conta a população; estimativa é um cálculo anual do IBGE. A densidade refere-se a 2022 e mantém a área utilizada naquele Censo.</p></section>
     <Section id="pop-history" eyebrow="01 / EVOLUÇÃO POPULACIONAL" title="Evolução da população de Turvo" description="Somente períodos censitários publicados. Os pontos não representam estimativas e não há valores interpolados.">
