@@ -1,3 +1,4 @@
+import {municipalityColor} from '../../lib/municipality-theme';
 import {
   BarChart,
   Bar,
@@ -13,6 +14,7 @@ import {
 import { format } from "./data";
 export interface ChartRow {
   label: string;
+  code?: string;
   value: number | null;
 }
 export function AgricultureChart({
@@ -52,7 +54,7 @@ export function AgricultureChart({
             layout="vertical"
             margin={{ left: 0, right: 24, top: 12, bottom: 12 }}
           >
-            <CartesianGrid horizontal={false} stroke="#e0e9df" />
+            <CartesianGrid horizontal={false} stroke="#d3e0f5" />
             <XAxis
               type="number"
               tickFormatter={(v) => format(Number(v), "", true)}
@@ -75,8 +77,8 @@ export function AgricultureChart({
               barSize={20}
               isAnimationActive={false}
             >
-              {rows.map((r, i) => (
-                <Cell key={r.label} fill={i === 0 ? "#2c6950" : "#83a18a"} />
+              {rows.filter(r => r.value !== null).map((r) => (
+                <Cell key={r.label} fill={r.code ? municipalityColor(r.code) : "var(--sapphire-mid)"} />
               ))}
             </Bar>
           </BarChart>
@@ -85,7 +87,7 @@ export function AgricultureChart({
             data={rows}
             margin={{ left: 4, right: 18, top: 12, bottom: 12 }}
           >
-            <CartesianGrid vertical={false} stroke="#e0e9df" />
+            <CartesianGrid vertical={false} stroke="#d3e0f5" />
             <XAxis dataKey="label" tick={{ fontSize: 11 }} />
             <YAxis
               width={75}
@@ -102,7 +104,7 @@ export function AgricultureChart({
               name={title}
               dataKey="value"
               type="linear"
-              stroke="#2c6950"
+              stroke="#0d2c8e"
               strokeWidth={2.5}
               dot={{ r: 4 }}
               connectNulls={false}

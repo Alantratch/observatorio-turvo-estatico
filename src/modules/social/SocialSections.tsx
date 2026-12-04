@@ -1,3 +1,4 @@
+import {municipalityRow} from '../../lib/municipality-theme';
 import { useState } from "react";
 import type { SocialData } from "./types";
 import { reference, cell, narrative } from "./data";
@@ -447,6 +448,7 @@ export function SocialComparison({ data }: { data: SocialData }) {
         title={labels[metric]}
         rows={data.comparisons.map((r) => ({
           label: r.municipalityName,
+          municipalityCode: r.municipalityCode,
           metric: r[metric],
         }))}
         unit={data.comparisons[0][metric].unit}
@@ -470,7 +472,7 @@ export function SocialComparison({ data }: { data: SocialData }) {
               </thead>
               <tbody>
                 {data.comparisons.map((r) => (
-                  <tr key={r.municipalityCode}>
+                  <tr className={municipalityRow(r.municipalityCode)} key={r.municipalityCode}>
                     <th scope="row">{r.municipalityName}</th>
                     <td>
                       {r.peoplePer100.numerator?.toLocaleString("pt-BR") ?? "—"}

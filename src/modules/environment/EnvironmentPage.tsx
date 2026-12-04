@@ -1,3 +1,4 @@
+import {municipalityRow} from '../../lib/municipality-theme';
 import { useEffect, useState } from "react";
 import { Download, Leaf, ExternalLink } from "lucide-react";
 import type { EnvironmentData, Missing, HistoryRow } from "./types";
@@ -740,9 +741,7 @@ export default function EnvironmentPage() {
                 return (
                   <tr
                     key={p.municipalityCode}
-                    className={
-                      p.municipalityCode === "4127965" ? "env-own" : ""
-                    }
+                    className={municipalityRow(p.municipalityCode)}
                   >
                     <th scope="row">
                       {p.name}

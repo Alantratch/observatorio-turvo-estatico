@@ -1,3 +1,4 @@
+import {municipalityColor, municipalityRow} from '../../lib/municipality-theme';
 import { useId, useState, type ReactNode } from "react";
 import { ArrowDownToLine, ExternalLink } from "lucide-react";
 import {
@@ -11,6 +12,7 @@ import {
   BarChart,
   Bar,
   ReferenceLine,
+  Cell,
 } from "recharts";
 import type { SocialMetric } from "./types";
 import { cell, number, reference } from "./data";
@@ -104,7 +106,7 @@ export function MetricCard({
 export function MetricTable({
   rows,
 }: {
-  rows: { label: string; metric: SocialMetric }[];
+  rows: { label: string; metric: SocialMetric; municipalityCode?: string }[];
 }) {
   return (
     <div className="table-wrap">
@@ -119,8 +121,8 @@ export function MetricTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ label, metric }, i) => (
-            <tr key={i}>
+          {rows.map(({ label, metric, municipalityCode }, i) => (
+            <tr key={i} className={municipalityRow(municipalityCode)}>
               <th scope="row">{label}</th>
               <td>{cell(metric)}</td>
               <td>{metric.unit}</td>
@@ -193,7 +195,7 @@ export function Trend({
               <Line
                 type="linear"
                 dataKey="value"
-                stroke="#26735a"
+                stroke="#0d2c8e"
                 strokeWidth={2.5}
                 dot={false}
                 connectNulls={false}
@@ -240,7 +242,7 @@ export function Bars({
   title,
   unit,
 }: {
-  rows: { label: string; metric: SocialMetric }[];
+  rows: { label: string; metric: SocialMetric; municipalityCode?: string }[];
   title: string;
   unit: string;
 }) {
@@ -267,7 +269,9 @@ export function Bars({
               tick={{ fontSize: 11 }}
             />
             <Tooltip formatter={(v) => [number(Number(v), unit), unit]} />
-            <Bar dataKey="value" fill="#26735a" radius={[0, 4, 4, 0]} />
+            <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+              {rows.map((row,i)=><Cell key={row.municipalityCode??i} fill={row.municipalityCode ? municipalityColor(row.municipalityCode) : "var(--sapphire-mid)"}/>)}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

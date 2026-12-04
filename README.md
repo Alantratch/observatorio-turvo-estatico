@@ -2,6 +2,8 @@
 
 Observatório municipal **independente**, modular e open-source de Turvo/PR, código IBGE **4127965**. Interface em português, responsiva, com indicadores, gráficos, tabelas acessíveis, catálogo pesquisável, downloads JSON e comparação entre municípios. Não é um portal oficial da Prefeitura.
 
+O [guia de identidade visual](docs/identidade-visual.md) define a paleta Royal Sapphire e o destaque de Turvo nas comparações.
+
 ## Rodar localmente
 
 Requisitos: Node.js 22+, npm e Python 3.11+. Educação e Meio Ambiente/testes usam as dependências abaixo; o build usa Python padrão para verificar a privacidade do snapshot social, sem bibliotecas adicionais.

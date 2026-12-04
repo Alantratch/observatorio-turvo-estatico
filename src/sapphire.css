@@ -1,0 +1,40 @@
+/* Royal Sapphire: cores estruturais e destaque local. Cores semânticas de
+   alertas, categorias de mapas e classificações de dados permanecem distintas. */
+:root {
+  --sapphire-deep: #091747;
+  --sapphire-royal: #0d2c8e;
+  --sapphire-mid: #1746a2;
+  --sapphire-accent: #3b82f6;
+  --sapphire-sky: #7db2ff;
+  --sapphire-wash: #e6f0ff;
+  --surface-tint: #f3f7ff;
+  --brand-border: #b9cef0;
+  --chart-turvo: var(--sapphire-royal);
+  --chart-peer: #7183a9;
+  --surface-tint: #f3f7ff;
+  --brand-border: #b9cef0;
+  --chart-turvo: var(--sapphire-royal);
+  --chart-peer: #7d90b6;
+}
+.brand .brand-territory {
+  display: block;
+  margin-top: 3px;
+  color: var(--sapphire-royal);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.topbar .topbar-city { color: var(--sapphire-deep); font-weight: 750; }
+main tbody .municipality-turvo > :is(th, td) {
+  background: var(--sapphire-wash);
+  color: var(--sapphire-deep);
+  font-weight: 700;
+}
+main tbody .municipality-turvo > :first-child {
+  box-shadow: inset 3px 0 var(--sapphire-royal);
+}
+main tbody .municipality-turvo:hover > :is(th, td) {
+  background: #dbe9ff;
+}
+.brand .brand-territory { display: block; color: var(--sapphire-royal); font-size: 16px; letter-spacing: 0; line-height: 1.2; }
+.sidebar .nav-group a.selected { box-shadow: inset 3px 0 var(--sapphire-accent); }

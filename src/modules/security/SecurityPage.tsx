@@ -1,3 +1,4 @@
+import {municipalityRow} from '../../lib/municipality-theme';
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Shield, AlertTriangle, TrendingDown, MapPin } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
@@ -147,8 +148,8 @@ export default function SecurityPage() {
             </thead>
             <tbody>
               {Object.entries(data.comparativoRegional).map(([code, p]) => (
-                <tr key={code} style={code === '4127965' ? { fontWeight: 'bold' } : undefined}>
-                  <td>{p.name} {code === '4127965' ? '(Turvo)' : ''}</td>
+                <tr key={code} className={municipalityRow(code)}>
+                  <td>{p.name}</td>
                   <td>{p.totalOcorrencias.toLocaleString('pt-BR')}</td>
                   <td>{p.taxaPor100k.toLocaleString('pt-BR')}</td>
                   <td>{p.crimesViolentos}</td>
