@@ -11,8 +11,8 @@ export const modules = [
  ['security','Segurança Pública','Estatísticas regionais e defesa social (SESP/PR)'],
  ['environment','Meio Ambiente','Cobertura vegetal, água, clima e território'],
  ['agriculture','Agropecuária','Produção rural e uso do território'],
- ['catalog','Catálogo de Dados','Fontes abertas e dados para reutilização'],
- ['about','Sobre / Metodologia','Como os dados chegam até você'],
+ ['catalog','Catálogo de Dados','Encontre indicadores e bases por assunto'],
+ ['about','Sobre / Metodologia','Entenda as datas, as fontes e o que cada número mede'],
 ] as const;
 export type ModuleId = typeof modules[number][0];
 export const themeGroups: {title:string;modules:ModuleId[]}[] = [
