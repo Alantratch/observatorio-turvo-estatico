@@ -5,13 +5,35 @@ import ts from 'typescript';
 const code=ts.transpileModule(readFileSync(new URL('../src/modules/employment/data.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const {loadEmployment,narratives,comparisonRows,integer,signed,money,period}=await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 const official=JSON.parse(readFileSync(new URL('../public/data/employment.json',import.meta.url),'utf8'));
+const formatNumber = value => new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2}).format(value);
+const formatBalance = value => `${value > 0 ? '+' : ''}${formatNumber(value)}`;
+const formatMonth = value => new Intl.DateTimeFormat('pt-BR', {
+ month: 'long', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${value}-01T00:00:00Z`));
+
 test('narratives use exact municipal flows and annual stock with independent references',()=>{
  const text=narratives(official);
- assert.match(text.monthly,/agosto de 2026.*116 admissões.*93 desligamentos.*\+23 vínculos/);
- assert.match(text.year,/janeiro de 2026.*agosto de 2026.*\+295/);
- assert.match(text.rais,/RAIS 2025.*2\.763 vínculos formais ativos/);
- assert.match(text.sector,/Serviços.*1\.168.*42,27%/);
+ const {caged,rais}=official;
+ const last=caged.monthly.at(-1);
+ const accumulated=caged.yearToDate;
+ const largest=[...rais.sectors].reverse().sort((a,b)=>b.stock-a.stock).at(0);
+ assert.equal(last.period,caged.latestReference);
+ assert.equal(last.balance,last.admissions-last.dismissals);
+ assert.ok(text.monthly.includes(formatMonth(last.period)));
+ assert.ok(text.monthly.includes(`${formatNumber(last.admissions)} admissões e ${formatNumber(last.dismissals)} desligamentos`));
+ assert.ok(text.monthly.includes(`saldo de ${formatBalance(last.balance)} vínculos`));
+ assert.ok(text.year.includes(`De ${formatMonth(accumulated.from)} a ${formatMonth(accumulated.to)}`));
+ assert.ok(text.year.includes(`${formatBalance(accumulated.balance)} vínculos`));
+ assert.ok(text.rais.includes(`RAIS ${rais.reference}`));
+ assert.ok(text.rais.includes(`${formatNumber(rais.stock.value)} vínculos formais ativos`));
+ assert.ok(text.sector.includes(`${largest.label} apresentou o maior estoque: ${formatNumber(largest.stock)} vínculos (${formatNumber(largest.share)}%)`));
  assert.doesNotMatch(Object.values(text).join(' '),/por causa|devido|Prefeitura|taxa de emprego|pessoas empregadas/);
+});
+test('monthly narrative renders a new competence with a negative balance',()=>{
+ const sample=structuredClone(official);
+ sample.caged.monthly=[{period:'2026-10',admissions:74,dismissals:113,balance:-39}];
+ sample.caged.latestReference='2026-10';
+ assert.match(narratives(sample).monthly,/outubro de 2026.*74 admissões.*113 desligamentos.*-39 vínculos/);
 });
 test('signed balances only: quantities and wages do not get a plus sign',()=>{
  assert.equal(signed(23),'+23');assert.equal(signed(-5),'-5');assert.equal(signed(0),'0');assert.equal(signed(null),'—');
@@ -20,7 +42,15 @@ test('signed balances only: quantities and wages do not get a plus sign',()=>{
 });
 test('comparison covers the four peers with exactly matched years, months and methods',()=>{
  const rows=comparisonRows(official);assert.equal(rows.length,4);assert.ok(rows.every(r=>r.rais&&r.caged&&r.ytd));
- const turvo=rows.find(r=>r.municipality.name==='Turvo');assert.equal(turvo.last.balance,23);assert.equal(turvo.ytd.balance,295);assert.equal(turvo.rais.stock.value,2763);
+ for(const row of rows){
+  const source=official.comparisons[row.municipality.code];
+  assert.ok(source);
+  assert.equal(row.last.period,official.caged.latestReference);
+  assert.deepEqual(row.last,source.caged.monthly.at(-1));
+  assert.deepEqual(row.ytd,source.caged.yearToDate);
+  assert.equal(row.rais.reference,official.rais.reference);
+  assert.deepEqual(row.rais.stock,source.rais.stock);
+ }
 });
 test('different RAIS year/unit/method is hidden independently of CAGED',()=>{
  for(const mismatch of ['reference','unit','methodology']){
@@ -49,7 +79,7 @@ test('narratives show unavailable data and never invented zero',()=>{
 });
 test('frontend loads one static snapshot with abort signal',async t=>{
  t.mock.method(globalThis,'fetch',async(url,options)=>{assert.equal(url,'/data/employment.json');assert.ok(options.signal instanceof AbortSignal);return new Response(JSON.stringify(official));});
- assert.equal((await loadEmployment(new AbortController().signal)).caged.latestReference,'2026-08');
+ assert.deepEqual(await loadEmployment(new AbortController().signal),official);
 });
 test('404 is a recoverable error',async t=>{
  t.mock.method(globalThis,'fetch',async()=>new Response('',{status:404}));await assert.rejects(loadEmployment(),/não está disponível/);
