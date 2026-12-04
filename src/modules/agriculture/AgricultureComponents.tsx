@@ -1,3 +1,4 @@
+import {municipalityRow} from '../../lib/municipality-theme';
 import { useState, type ReactNode } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import type { AgricultureData, ProductBlock, Product } from "./types";
@@ -230,7 +231,7 @@ export function Comparison({ data }: { data: AgricultureData }) {
               <tbody>
                 {rows.map((r) => (
                   <tr
-                    className={r.code === "4127965" ? "agri-highlight" : ""}
+                    className={municipalityRow(r.code)}
                     key={r.code}
                   >
                     <th scope="row">

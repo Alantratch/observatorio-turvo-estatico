@@ -2,7 +2,7 @@
   min-width: 0;
 }
 .agri-intro {
-  background: #164a3d;
+  background: var(--sapphire-deep);
   color: #fff;
   padding: 30px;
   border-radius: 12px;
@@ -14,11 +14,11 @@
 }
 .agri-intro p {
   max-width: 850px;
-  color: #e1eee5;
+  color: var(--line);
   line-height: 1.7;
 }
 .agri-intro .eyebrow {
-  color: #bde0bc;
+  color: var(--brand-border);
 }
 .agri-badges {
   display: flex;
@@ -28,7 +28,7 @@
 .agri-badges span {
   font-size: 12px;
   padding: 7px 11px;
-  border: 1px solid #679385;
+  border: 1px solid var(--muted);
   border-radius: 20px;
 }
 .agri-cards {
@@ -41,23 +41,23 @@
   flex-direction: column;
   gap: 10px;
   background: white;
-  border: 1px solid var(--line, #dce5df);
+  border: 1px solid var(--line, var(--line));
   border-radius: 10px;
   padding: 22px;
 }
 .agri-cards article > span,
 .agri-muted {
-  color: #63746a;
+  color: var(--sapphire-mid);
   font-size: 14px;
 }
 .agri-cards strong {
   font-size: 25px;
-  color: #164a3d;
+  color: var(--sapphire-deep);
   overflow-wrap: anywhere;
 }
 .agri-cards small {
   line-height: 1.5;
-  color: #63746a;
+  color: var(--sapphire-mid);
 }
 .agri-jump {
   display: flex;
@@ -67,10 +67,10 @@
 }
 .agri-jump button {
   padding: 9px 14px;
-  background: #e8eee8;
-  border: 1px solid #cddbd0;
+  background: var(--sapphire-wash);
+  border: 1px solid var(--brand-border);
   border-radius: 20px;
-  color: #174936;
+  color: var(--sapphire-deep);
   cursor: pointer;
 }
 .agri-section {
@@ -96,7 +96,7 @@
 .agri-filters label {
   font-size: 12px;
   font-weight: 650;
-  color: #4c6557;
+  color: var(--sapphire-mid);
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -109,15 +109,15 @@
   width: 100%;
   padding: 11px;
   background: #fff;
-  border: 1px solid #c9d8cf;
+  border: 1px solid var(--brand-border);
   border-radius: 7px;
-  color: #234b36;
+  color: var(--sapphire-deep);
   font: inherit;
   font-size: 14px;
 }
 .agri-callout {
-  background: #eef4ed;
-  border-left: 3px solid #73966b;
+  background: var(--sapphire-wash);
+  border-left: 3px solid var(--muted);
   padding: 15px;
   margin: 20px 0;
   line-height: 1.7;
@@ -133,13 +133,13 @@
 .agri-big {
   font-size: 30px;
   font-weight: 700;
-  color: #164a3d;
+  color: var(--sapphire-deep);
 }
 .agri-source {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  border-top: 1px solid #e1e7df;
+  border-top: 1px solid var(--line);
   padding-top: 10px;
   font-size: 12px;
 }
@@ -154,7 +154,7 @@
 }
 .agri-section caption {
   text-align: left;
-  color: #657267;
+  color: var(--sapphire-mid);
   padding: 12px 0;
   line-height: 1.5;
 }
@@ -164,7 +164,7 @@
 .agri-section th small {
   display: block;
   font-size: 10px;
-  color: #758176;
+  color: var(--sapphire-mid);
   font-weight: 400;
   max-width: 290px;
   margin-top: 4px;
@@ -174,7 +174,7 @@
   white-space: nowrap;
 }
 .agri-highlight {
-  background: #eaf3e8;
+  background: var(--sapphire-wash);
 }
 .agri-section details {
   margin: 16px 0;
@@ -183,7 +183,7 @@
   cursor: pointer;
   font-size: 14px;
   line-height: 1.6;
-  color: #20583b;
+  color: var(--sapphire-deep);
 }
 .agri-downloads {
   display: flex;
@@ -193,8 +193,8 @@
 }
 .agri-downloads a {
   padding: 10px 14px;
-  background: #edf3eb;
-  border: 1px solid #cfdfcf;
+  background: var(--sapphire-wash);
+  border: 1px solid var(--brand-border);
   border-radius: 8px;
   font-size: 13px;
   display: flex;
@@ -203,7 +203,7 @@
 }
 .agri-source-detail {
   padding: 14px;
-  border: 1px solid #dce7db;
+  border: 1px solid var(--line);
   border-radius: 8px;
 }
 .agri-source-detail dd,
@@ -219,12 +219,12 @@
   margin: 0;
 }
 .agri-section a {
-  color: #236642;
+  color: var(--sapphire-royal);
 }
 .agri-section button:focus-visible,
 .agri-section select:focus-visible,
 .agri-jump button:focus-visible {
-  outline: 3px solid #76a68b;
+  outline: 3px solid var(--muted);
   outline-offset: 3px;
 }
 @media (max-width: 1000px) {

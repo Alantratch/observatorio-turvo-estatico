@@ -1,3 +1,4 @@
+import {municipalityRow} from '../../lib/municipality-theme';
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Landmark, TrendingUp, Users, DollarSign, Wallet } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
@@ -135,7 +136,7 @@ export default function FinancesPage() {
                 <Tooltip formatter={(value: any) => [`R$ ${value} mi`, '']} />
                 <Bar dataKey="Receitas" fill="#2563eb" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="Despesas" fill="#dc2626" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Investimentos" fill="#16a34a" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Investimentos" fill="#1746a2" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -174,8 +175,8 @@ export default function FinancesPage() {
             </thead>
             <tbody>
               {Object.entries(data.peersComparison).map(([code, p]) => (
-                <tr key={code} style={code === '4127965' ? { fontWeight: 'bold' } : undefined}>
-                  <td>{p.name} {code === '4127965' ? '(Turvo)' : ''}</td>
+                <tr key={code} className={municipalityRow(code)}>
+                  <td>{p.name}</td>
                   <td>{p.receitas ? fmtCurrency(p.receitas) : '—'}</td>
                   <td>{p.despesas ? fmtCurrency(p.despesas) : '—'}</td>
                   <td>{p.indicePessoalPct !== undefined ? `${p.indicePessoalPct}%` : '—'}</td>
