@@ -1,13 +1,9 @@
-import {ArrowRight, ArrowUpRight, BriefcaseBusiness, GraduationCap, HeartPulse} from 'lucide-react';
-import {formatCollectionDate, formatReference} from '../lib/data';
-import {overviewAnswers} from '../lib/overview';
+import {ArrowRight, ArrowUpRight, GraduationCap, Mountain, Sprout} from 'lucide-react';
+import {overviewHighlights} from '../lib/overview';
 import {themeGroups, modules} from '../modules/catalog';
-import type {Dataset} from '../lib/types';
 import './overview.css';
 
-const icons = [BriefcaseBusiness, GraduationCap, HeartPulse];
-const measures = ['saldo de vínculos formais', 'matrículas na educação básica', 'estabelecimentos de saúde ativos'];
-const number = new Intl.NumberFormat('pt-BR');
+const highlightIcons = {salto: Mountain, 'erva-mate': Sprout, alfabetizacao: GraduationCap};
 
 export function OverviewIntro() {
   return <header className="turvo-intro" aria-labelledby="turvo-home-title">
@@ -27,33 +23,35 @@ export function OverviewIntro() {
   </header>;
 }
 
-export function OverviewAnswers({data}: {data: Dataset}) {
+export function OverviewAnswers() {
   return <>
     <section className="turvo-brief" aria-labelledby="turvo-brief-title">
       <header>
         <h2 id="turvo-brief-title">Turvo em foco</h2>
-        <p>Três indicadores, cada um com seu próprio período de referência.</p>
+        <p>Da Serra da Esperança à sala de aula, três fatos que contam a história de Turvo.</p>
       </header>
-      <div className="turvo-metrics">
-        {overviewAnswers(data).map(({topic, answer, href, linkText, indicator, status}, index) => {
-          const Icon = icons[index];
-          const value = indicator?.value;
-          const metric = value == null ? null : `${index===0 && value>0?'+':''}${number.format(value)}`;
-          return <article className="turvo-metric" key={href}>
-            <h3><Icon size={19} strokeWidth={1.75} aria-hidden="true"/> {topic}</h3>
-            {metric===null?<p className="turvo-no-metric">{answer}</p>:<>
-              <strong className="turvo-metric-value">{metric}</strong>
-              <p className="turvo-metric-measure">{measures[index]}</p>
-            </>}
-            {indicator&&<p className="turvo-metric-period">Dados de <strong>{formatReference(indicator.reference)}</strong></p>}
-            {status?.collectionFailed&&<p className="turvo-metric-notice">A última coleta registrada teve falhas. Exibimos o último dado validado quando disponível.</p>}
-            <div className="turvo-metric-actions">
-              <a href={href}>{linkText} <ArrowUpRight size={15} aria-hidden="true"/></a>
-              {(indicator||status?.lastAttemptedAt)&&<details>
-                <summary>Fonte e datas</summary>
-                {indicator&&<p>{indicator.agency}<br/>Coletados em {formatCollectionDate(indicator.collectedAt)}</p>}
-                {status?.lastAttemptedAt&&<p>Tentativa registrada: {formatCollectionDate(status.lastAttemptedAt)}</p>}
-              </details>}
+      <div className="turvo-highlights">
+        {overviewHighlights.map(({id, topic, headline, description, reference, href, linkText, sourceName, sourceUrl}) => {
+          const featured = id === 'salto';
+          const Icon = highlightIcons[id as keyof typeof highlightIcons];
+          return <article className={featured ? 'turvo-highlight turvo-highlight-feature' : 'turvo-highlight'} key={id}>
+            {featured && <figure className="turvo-salto">
+              <img src={`${import.meta.env.BASE_URL}branding/salto-sao-francisco.webp`} width={960} height={720}
+                loading="lazy" decoding="async" alt="Salto São Francisco caindo de um paredão cercado de mata"/>
+              <figcaption>
+                Foto: <a href="https://commons.wikimedia.org/wiki/File:Salto_S%C3%A3o_Francisco_Prudent%C3%B3polis_1.jpg">O Bicho Geográfico</a>
+                {' · '}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                {' · '}Redimensionada
+              </figcaption>
+            </figure>}
+            <div className="turvo-highlight-copy">
+              <p className="turvo-highlight-topic"><Icon size={18} strokeWidth={1.75} aria-hidden="true"/> {topic}</p>
+              <h3>{headline}</h3>
+              <p className="turvo-highlight-description">{description}</p>
+              <p className="turvo-highlight-source">
+                {reference && <>{reference} · </>}Fonte: <a href={sourceUrl}>{sourceName}</a>
+              </p>
+              <a className="turvo-highlight-link" href={href}>{linkText} <ArrowUpRight size={15} aria-hidden="true"/></a>
             </div>
           </article>;
         })}

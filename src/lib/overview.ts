@@ -1,48 +1,46 @@
-import type {Dataset, Indicator, ModuleStatus} from './types';
-
-interface OverviewAnswer {
+interface OverviewHighlight {
+  id: string;
   topic: string;
-  question: string;
-  answer: string;
+  headline: string;
+  description: string;
+  reference?: string;
   href: string;
   linkText: string;
-  indicator?: Indicator;
-  status?: ModuleStatus;
+  sourceName: string;
+  sourceUrl: string;
 }
 
-const number = new Intl.NumberFormat('pt-BR');
-const quantity = (value: number, singular: string, plural: string) =>
-  `${number.format(value)} ${value === 1 ? singular : plural}`;
-
-export function overviewAnswers(data: Dataset): OverviewAnswer[] {
-  const get = (id: string, module: string) => data.indicators.find(item =>
-    item.id === id && item.module === module && item.status === 'real'
-    && item.municipalityCode === data.municipality.code && Number.isSafeInteger(item.value)
-    && (module === 'employment' || Number(item.value) >= 0) && Boolean(item.reference.trim()),
-  );
-  const employment = get('caged-balance', 'employment');
-  const education = get('basic-education-enrolments', 'education');
-  const health = get('health-establishments', 'health');
-  const balance = employment?.value;
-  return [
-    {
-      topic: 'Trabalho e emprego', question: 'Turvo ganhou ou perdeu empregos formais?',
-      answer: balance == null ? 'Sem saldo mensal validado.' : balance === 0
-        ? 'Saldo zero: admissões e desligamentos se igualaram no mês.'
-        : `Turvo ${balance > 0 ? 'ganhou' : 'perdeu'} ${quantity(Math.abs(balance), 'vínculo formal', 'vínculos formais')} no saldo do mês.`,
-      href: '#employment', linkText: 'Ver dados de trabalho', indicator: employment, status: data.moduleStatus?.employment,
-    },
-    {
-      topic: 'Educação', question: 'Quantas matrículas há na educação básica?',
-      answer: education?.value == null ? 'Sem total de matrículas validado.'
-        : `O Censo Escolar registrou ${quantity(education.value, 'matrícula', 'matrículas')} em Turvo.`,
-      href: '#education', linkText: 'Ver dados de educação', indicator: education, status: data.moduleStatus?.education,
-    },
-    {
-      topic: 'Saúde', question: 'Onde consultar a rede de saúde?',
-      answer: health?.value == null ? 'Consulte o módulo Saúde para ver os dados disponíveis.'
-        : `O cadastro registra ${quantity(health.value, 'estabelecimento de saúde ativo', 'estabelecimentos de saúde ativos')} no município. Veja a lista, que inclui unidades públicas e privadas.`,
-      href: '#health', linkText: 'Ver unidades de saúde', indicator: health, status: data.moduleStatus?.health,
-    },
-  ];
-}
+export const overviewHighlights: readonly OverviewHighlight[] = [
+  {
+    id: 'salto',
+    topic: 'Patrimônio natural',
+    headline: '196 m de queda d’água',
+    description: 'O Salto São Francisco, apontado pelo IAT como a maior cachoeira do Sul do Brasil, fica na divisa de Turvo, Guarapuava e Prudentópolis.',
+    href: '#environment',
+    linkText: 'Explorar meio ambiente',
+    sourceName: 'IAT',
+    sourceUrl: 'https://www.iat.pr.gov.br/Noticia/Da-maior-mais-aquatica-um-tour-sobre-curiosidades-das-Unidades-de-Conservacao',
+  },
+  {
+    id: 'erva-mate',
+    topic: 'Produção local',
+    headline: 'R$ 31,7 milhões em erva-mate',
+    description: 'Esse foi o valor da produção de erva-mate cultivada em Turvo, segundo a Produção Agrícola Municipal do IBGE.',
+    reference: 'Dados de 2025',
+    href: '#agriculture',
+    linkText: 'Explorar agropecuária',
+    sourceName: 'IBGE',
+    sourceUrl: 'https://www.ibge.gov.br/explica/producao-agropecuaria/erva-mate-cultivo/pr',
+  },
+  {
+    id: 'alfabetizacao',
+    topic: 'Educação',
+    headline: 'Selo Ouro na alfabetização',
+    description: 'A rede municipal de Turvo recebeu do MEC a categoria mais alta do Selo Nacional Compromisso com a Alfabetização.',
+    reference: 'Edição 2025 · Entregue em 2026',
+    href: '#education',
+    linkText: 'Explorar educação',
+    sourceName: 'Prefeitura de Turvo',
+    sourceUrl: 'https://www.turvo.pr.gov.br/noticias/marco-2026/turvo-conquista-selo-ouro-de-alfabetizacao-e-se-destaca-entre-as-melhores-redes-de-ensino-do-brasil',
+  },
+];
