@@ -23,3 +23,9 @@ A interface web aplica as orientações de [hierarquia](https://developer.apple.
 - Use uma barra única para saltar entre seções da mesma página (`ModuleSectionNav`). A seção em foco é marcada com texto e sublinhado, o foco do teclado acompanha o salto e o componente respeita a preferência por movimento reduzido.
 - Use a superfície clara da paleta para avisos informativos. Informe o que ocorreu e qual dado continua válido. Deixe detalhes técnicos em um controle expansível. Reserve a cor de erro para situações que impedem o uso, sem depender só da cor.
 - Preserve cores com significado nas legendas dos mapas. O amarelo decorativo não faz parte da interface Royal Sapphire.
+
+## Tipografia: Public Sans
+
+O Observatório usa [Public Sans](https://github.com/uswds/public-sans), do U.S. Web Design System, distribuída sob a [SIL Open Font License](../public/fonts/OFL-Public-Sans.txt). A família variável atende a títulos, navegação, gráficos e tabelas. O build serve os arquivos WOFF2 junto com o site; uma fonte de sistema assume se o arquivo ainda não carregou.
+
+Use pesos fortes para títulos, peso regular para textos e 14 px ou mais em células e legendas de tabelas. Reserve algarismos tabulares para valores comparáveis. Em telas pequenas, mantenha tabelas largas no próprio contêiner com rolagem horizontal.
