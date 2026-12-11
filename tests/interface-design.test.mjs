@@ -29,3 +29,20 @@ test('menu lateral fechado é invisível para o teclado somente na largura móve
  assert.match(mobile,/\.sidebar\.open\s*\{[^}]*\bdisplay:\s*flex\b/);
  assert.doesNotMatch(css.split('@media (max-width: 760px) {')[0],/\.sidebar\s*\{[^}]*\bdisplay:\s*none\b/);
 });
+
+test('o atalho de conteúdo usa foco programático sem virar uma rota',()=>{
+ const app=readFileSync(join(root,'App.tsx'),'utf8');
+ assert.match(app,/className="skip" href="#content" onClick=\{jumpToContent\}/);
+ assert.match(app,/<main ref=\{mainContent\} id="content" tabIndex=\{-1\}/);
+ const handler=app.split('const jumpToContent=')[1]?.split('const handleMenuKeys=')[0];
+ assert.match(handler,/event\.preventDefault\(\)/);
+ assert.match(handler,/mainContent\.current\?\.focus\(/);
+});
+
+test('o gráfico de leitos apenas visual não instala navegação por teclado',()=>{
+ const page=readFileSync(join(root,'modules/health/HealthComponents.tsx'),'utf8');
+ const beds=page.split('export function BedHistory')[1]?.split('export function Comparison')[0];
+ assert.match(beds,/className="health-chart" aria-hidden="true"/);
+ assert.match(beds,/<LineChart accessibilityLayer=\{false\}/);
+ assert.match(beds,/<details><summary>Ver série de leitos em tabela acessível/);
+});

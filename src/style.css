@@ -50,7 +50,7 @@ a:hover { color: var(--sapphire-deep); }
 .topbar > span, .topbar > a { display: inline-flex; align-items: center; gap: 8px; }
 .topbar > a { color: var(--brand); font-weight: 650; text-decoration: none; }
 .menu-button { display: none; }
-main#content { width: min(100%, 1500px); margin: 0 auto; padding: 26px clamp(22px,4vw,64px) 32px; }
+main#content { scroll-margin-top: 72px; width: min(100%, 1500px); margin: 0 auto; padding: 26px clamp(22px,4vw,64px) 32px; }
 .breadcrumb { color: var(--sapphire-mid); font-size: 11px; }
 .breadcrumb span { margin: 0 6px; color: var(--sapphire-sky); }
 .page-title { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 26px 0 22px; }
@@ -139,7 +139,7 @@ tbody tr:hover { background: var(--surface-tint); }
 footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 32px; padding: 18px 0 4px; border-top: 1px solid var(--line); color: var(--sapphire-mid); font-size: 10px; }
 footer b { padding: 0 5px; color: var(--sapphire-sky); }
 footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--sapphire-mid); text-decoration: none; }
-.overlay { display: none; }
+.overlay, .drawer-close { display: none; }
 
 @media (min-width: 1500px) { .cards { grid-template-columns: repeat(5,minmax(0,1fr)); } }
 @media (max-width: 1100px) {
@@ -151,6 +151,7 @@ footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--sap
 @media (max-width: 760px) {
   .sidebar { z-index: 40; width: min(310px,86vw); padding-top: 16px; display: none; box-shadow: 18px 0 50px rgb(12 37 27 / 12%); }
   .sidebar.open { display: flex; }
+  .drawer-close { display: grid; flex: 0 0 auto; width: 36px; height: 36px; align-self: flex-end; place-items: center; margin: 4px 4px 8px; border: 1px solid var(--sapphire-mid); border-radius: 9px; background: #fff; color: var(--sapphire-royal); cursor: pointer; }
   .brand-logo { width: 66px; height: 66px; }
   .overlay { position: fixed; z-index: 30; inset: 0; display: block; border: 0; background: rgb(16 30 22 / 32%); }
   .main { margin-left: 0; }
