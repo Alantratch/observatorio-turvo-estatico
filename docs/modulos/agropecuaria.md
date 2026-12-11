@@ -91,6 +91,16 @@ Inspecionados catálogo, constantes, cliente e ferramentas da feature [`ibge` de
 
 TODOs explícitos: condição do produtor e detalhamento do uso das terras/irrigação no Censo, máquinas, ranking estadual completo, comparações estruturais censitárias na interface, extensões LSPA com conceitos e referências próprios. Não classificar solo por área colhida PAM nem inferir tecnologia, emprego ou causas a partir desses números. Novas tabelas só entram após conferir metadados, universos, unidades e proteção do sigilo.
 
+## Valor Bruto da Produção · SEAB/DERAL
+
+A seção do VBP fica em Agropecuária, com um resumo também em Economia / PIB. A interface e a Economia compartilham os mesmos valores no módulo agriculture/deralVbp.ts.
+
+- Fonte: [SEAB/DERAL — VBP](https://www.agricultura.pr.gov.br/vbp), cálculo anual com produção municipal e preços recebidos pelos produtores.
+- Turvo: R$ 465.530.167,45 em 2024 e R$ 504.433.719,31 em 2025; publicações definitivas vinculadas na página.
+- Paraná: R$ 213.058.602.746,39 em 2025, usado apenas como denominador da participação municipal.
+- Conferência manual em 10/12/2026; revisão anual. A atualização automatizada ainda não está integrada.
+- O VBP não equivale ao valor da produção da PAM: a cobertura e a metodologia diferem. Não somar VBP, PAM, PPM, PEVS, VAB ou PIB. A variação entre anos é nominal e não desconta inflação.
+
 ## Verificação desta entrega
 
 **268 testes aprovados** (203 Python e 65 JavaScript), incluindo 47 novos testes do módulo, fixture do cubo PAM, normalização das nove respostas oficiais, símbolos, unidades, moeda, duplicatas/lacunas, município/UF, revisão retroativa, publicação sem ruído e preservação em falhas. `npm run build` concluído; validação offline aprovada. Revisão no navegador em desktop e celular 390 × 844: filtros, comparação de culturas/leite, gráficos visíveis, tabela censitária correta, downloads estáticos HTTP 200, sem erros de console e sem overflow horizontal da página. Indicadores dos outros módulos conferidos contra `origin/main`, sem alterações.
