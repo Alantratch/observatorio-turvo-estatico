@@ -6,11 +6,11 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from scripts import etl
 from scripts.common import atomic_write, preserve_collection_times
-from scripts.modules import economy, population
+from scripts.modules import economy, finances, population, procurement, security
 
 DATA = Path(__file__).resolve().parents[1] / 'public/data'
 
@@ -70,6 +70,19 @@ class RefreshTests(unittest.TestCase):
     def test_cli_fails_when_only_initial_connector_fails(self):
         ok = {'collection': {'failures': []}}
         failed = {'collection': {'failures': ['Guarapuava/population: timeout']}}
-        with patch.object(etl, 'update', return_value=failed), patch.object(etl, 'update_population', return_value=ok), patch.object(etl, 'update_economy', return_value=ok):
+        snapshots = [DATA / f'{name}.json' for name in ('finances', 'procurement', 'security')]
+        before = {path: path.read_bytes() for path in snapshots}
+        with (
+            patch.object(etl, 'update', return_value=failed),
+            patch.object(etl, 'update_population', return_value=ok),
+            patch.object(etl, 'update_economy', return_value=ok),
+            patch.object(finances, 'update') as update_finances,
+            patch.object(procurement, 'update') as update_procurement,
+            patch.object(security, 'update') as update_security,
+        ):
             self.assertEqual(etl.main([]), 1)
             self.assertEqual(etl.main(['--offline']), 0)
+        for update in (update_finances, update_procurement, update_security):
+            self.assertEqual(update.call_args_list, [call(False), call(True)])
+        changed = [path.name for path in snapshots if path.read_bytes() != before[path]]
+        self.assertEqual(changed, [], 'CLI test must not rewrite public snapshots')
