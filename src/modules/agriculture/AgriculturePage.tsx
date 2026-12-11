@@ -1,4 +1,5 @@
 import {ModuleSectionNav} from '../../components/ModuleSectionNav';
+import {DERAL_VBP} from './deralVbp';
 import { useEffect, useState } from "react";
 import type { AgricultureData, ProductBlock } from "./types";
 import {
@@ -316,6 +317,7 @@ function Content({ data }: { data: AgricultureData }) {
           ["agri-livestock", "Pecuária"],
           ["agri-forestry", "Florestas"],
           ["agri-census", "Censo"],
+          ["agri-vbp", "VBP · SEAB/DERAL"],
           ["agri-comparison", "Comparação"],
           ["agri-sources", "Fontes"],
         ]}/>
@@ -512,6 +514,51 @@ function Content({ data }: { data: AgricultureData }) {
         {census.sourceIds.map((id) => (
           <SourceNote key={id} data={data} id={id} />
         ))}
+      </Section>
+      <Section
+        id="agri-vbp"
+        title="Valor Bruto da Produção (VBP)"
+        description="SEAB/DERAL · valor anual da produção agropecuária municipal a preços correntes."
+      >
+        <div className="agri-cards">
+          <article>
+            <span>VBP de Turvo · 2025</span>
+            <strong>{format(DERAL_VBP.series[1].turvo, "R$")}</strong>
+            <small>Valor nominal publicado pelo DERAL</small>
+          </article>
+          <article>
+            <span>Variação nominal</span>
+            <strong>{format(((DERAL_VBP.series[1].turvo / DERAL_VBP.series[0].turvo) - 1) * 100, "%")}</strong>
+            <small>2024 → 2025 · sem correção pela inflação</small>
+          </article>
+          <article>
+            <span>Parcela do VBP estadual</span>
+            <strong>{format((DERAL_VBP.series[1].turvo / DERAL_VBP.series[1].parana!) * 100, "%")}</strong>
+            <small>Turvo ÷ Paraná · 2025</small>
+          </article>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <caption>Valor Bruto da Produção de Turvo · SEAB/DERAL</caption>
+            <thead><tr><th scope="col">Ano</th><th scope="col">VBP municipal</th><th scope="col">Publicação</th></tr></thead>
+            <tbody>
+              {DERAL_VBP.series.map((row) => (
+                <tr key={row.year}>
+                  <th scope="row">{row.year}</th>
+                  <td>{format(row.turvo, "R$")}</td>
+                  <td><a href={row.url} target="_blank" rel="noreferrer">{row.publication}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="agri-callout">
+          O VBP é uma medida anual de valor bruto da produção com metodologia e cobertura próprias da SEAB/DERAL. Ele complementa as séries da PAM, PPM e PEVS, mas não deve ser somado a elas, ao VAB ou ao PIB. Valores nominais de anos diferentes não descontam a inflação.
+        </p>
+        <p>
+          A série do DERAL é conferida manualmente em {DERAL_VBP.checkedAt}; atualização automatizada ainda não integrada. Para ver a relação com o PIB municipal, consulte também <a href="#economy">Economia / PIB</a>.
+        </p>
+        <p className="agri-muted"><a href={DERAL_VBP.sourceUrl} target="_blank" rel="noreferrer">SEAB/DERAL · metodologia e arquivos anuais</a></p>
       </Section>
       <Comparison data={data} />
       <Methodology data={data} />
