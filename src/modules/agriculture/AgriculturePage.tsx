@@ -566,8 +566,8 @@ function Content({ data }: { data: AgricultureData }) {
             <thead><tr><th scope="col">Produto</th><th scope="col">Grupo</th><th scope="col">Área (ha)</th><th scope="col">Produção</th><th scope="col">VBP</th><th scope="col">% do total</th></tr></thead>
             <tbody>{DERAL_VBP_LATEST.products.slice(0, 10).map((product) => (
               <tr key={`${product.cultureCode}-${product.name}`}>
-                <th scope="row">{product.name}</th><td>{product.group || "—"}</td><td>{product.areaHa ? format(product.areaHa) : "—"}</td>
-                <td>{product.production ? `${format(product.production)} ${product.unit}` : "—"}</td><td>{format(product.vbp, "R$")}</td><td>{format(product.sharePercent, "%")}</td>
+                <th scope="row">{product.name}</th><td>{product.group || "—"}</td><td>{product.areaHa !== null ? format(product.areaHa) : "—"}</td>
+                <td>{product.production !== null ? `${format(product.production)} ${product.unit}` : "—"}</td><td>{format(product.vbp, "R$")}</td><td>{format(product.sharePercent, "%")}</td>
               </tr>
             ))}</tbody>
           </table>

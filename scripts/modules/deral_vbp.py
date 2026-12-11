@@ -83,10 +83,10 @@ def parse_workbook(content, year, url):
             culture = str(row[indexes['Cultura']] or '').strip()
             key = (culture_code, culture)
             group = str(row[indexes['Grupo']] or '') if 'Grupo' in indexes else ''
-            item = products.setdefault(key, {'cultureCode': culture_code, 'name': culture, 'unit': str(row[indexes['Unidade']] or ''), 'areaHa': 0.0, 'production': 0.0, 'vbp': 0.0, 'group': group})
+            item = products.setdefault(key, {'cultureCode': culture_code, 'name': culture, 'unit': str(row[indexes['Unidade']] or ''), 'areaHa': None, 'production': None, 'vbp': 0.0, 'group': group})
             for column, target in (('Área (ha)', 'areaHa'), ('Produção', 'production')):
                 value = row[indexes[column]]
-                if value is not None: item[target] += float(value)
+                if value is not None: item[target] = (item[target] or 0.0) + float(value)
             item['vbp'] += amount
         elif name.casefold() == 'turvo':
             # Name is a secondary consistency check, never used as the territorial key.
@@ -121,8 +121,11 @@ def validate(data):
         if entry['turvo'] <= 0 or entry['parana'] <= entry['turvo'] or not entry['url'].startswith('https://'):
             raise ValueError('Totais ou proveniência DERAL inválidos.')
     latest = data['series'][-1]
-    if latest['products'] and not math.isclose(sum(p['vbp'] for p in latest['products']), latest['turvo'], rel_tol=0, abs_tol=.02):
+    if not latest['products'] or not math.isclose(sum(p['vbp'] for p in latest['products']), latest['turvo'], rel_tol=0, abs_tol=.02):
         raise ValueError('Detalhamento de produtos não fecha com o VBP municipal.')
+    for product in latest['products']:
+        if not product['name'] or not product['cultureCode'] or not product['unit'] or product['vbp'] < 0 or not math.isclose(product['sharePercent'], product['vbp'] / latest['turvo'] * 100, abs_tol=1e-10):
+            raise ValueError('Produto DERAL sem classificação, unidade ou valor coerente.')
     return data
 
 
