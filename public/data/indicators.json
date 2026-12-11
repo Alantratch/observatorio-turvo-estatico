@@ -112,6 +112,47 @@
       "note": "Valor da produção não é PIB/VAB; pesquisas anuais e Censo estrutural têm referências distintas."
     },
     {
+      "id": "agriculture-deral-vbp",
+      "module": "agriculture",
+      "title": "Valor Bruto da Produção agropecuária · SEAB/DERAL",
+      "value": 504433719.31,
+      "unit": "R$",
+      "source": "SEAB/DERAL · VBP definitivo",
+      "agency": "SEAB/DERAL",
+      "reference": "2025",
+      "url": "https://www.agricultura.pr.gov.br/sites/seab/files/documento/2026-08/vbp2025.xlsx",
+      "collectedAt": "2026-12-11T13:49:32.945300+00:00",
+      "municipalityCode": "4127965",
+      "status": "real",
+      "series": [
+        {
+          "period": "2020",
+          "value": 273905626.28999996
+        },
+        {
+          "period": "2021",
+          "value": 419973240.69000006
+        },
+        {
+          "period": "2022",
+          "value": 468705582.34
+        },
+        {
+          "period": "2023",
+          "value": 454261521.35000014
+        },
+        {
+          "period": "2024",
+          "value": 465530167.4499997
+        },
+        {
+          "period": "2025",
+          "value": 504433719.31
+        }
+      ],
+      "note": "Valor nominal. Metodologia e cobertura próprias do DERAL; não equivale à PAM, ao VAB ou ao PIB."
+    },
+    {
       "id": "agriculture-pam-value",
       "module": "agriculture",
       "title": "Valor da produção agrícola · PAM",

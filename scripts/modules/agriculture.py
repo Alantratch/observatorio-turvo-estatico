@@ -269,7 +269,8 @@ def export_csv(data, directory):
 def update_catalog(data, directory):
     path=Path(directory)/'indicators.json';catalog=read(path,None)
     if not catalog:return
-    catalog['indicators']=[i for i in catalog['indicators'] if i['module']!='agriculture']
+    # The DERAL ETL owns its catalog entry; the IBGE ETL must preserve it.
+    catalog['indicators']=[i for i in catalog['indicators'] if i['module']!='agriculture' or i['id']=='agriculture-deral-vbp']
     candidates=[('agriculture-pam-value','Valor da produção agrícola · PAM',data['summary']['productionValue'],data['crops']['reference']),('agriculture-census-establishments','Estabelecimentos agropecuários · Censo',data['agriculturalCensus']['values']['establishments'],data['agriculturalCensus']['reference'])]
     for category,title,block,metric in [('2670','Efetivo de bovinos',data['livestock']['herds'],'herd'),('2682','Produção de leite',data['livestock']['products'],'production'),('2685','Produção de ovos de galinha',data['livestock']['products'],'production'),('2687','Produção de mel de abelha',data['livestock']['products'],'production')]:
         p=next((p for p in block['products'] if p['categoryId']==category),None)

@@ -83,7 +83,7 @@ Entregas:
 - `public/data/indicators.json`: seis destaques oficiais; mock `soy` removido. Indicadores dos outros módulos preservados.
 - Testes `tests/test_agriculture.py`, `tests/agriculture-data.test.mjs`, fixture PAM com células oficiais selecionadas; corrupção intencional somente nos testes.
 
-A rotina mensal está instalada em [agriculture.yml](../../.github/workflows/agriculture.yml), com coleta, validação offline e testes/build antes de versionar alterações. Não publica artefatos ou executa deploy. Cloudflare Pages usa a integração Git, build `npm run build` e saída `dist`, sem Worker, banco ou serviço pago obrigatório. Nenhuma nova dependência foi adicionada. Veja [operação das Actions](../operacao-actions.md).
+A rotina mensal está instalada em [agriculture.yml](../../.github/workflows/agriculture.yml), com coleta IBGE/DERAL, validação offline, testes/build antes de versionar alterações e push para `main`. O Cloudflare Pages publica a partir da integração Git em `main`, build `npm run build` e saída `dist`. O workflow de dados não publica diretamente no Pages: o deploy depende da integração do provedor. O ETL usa `openpyxl` para ler as planilhas SEAB. Veja [operação das Actions](../operacao-actions.md).
 
 ## Referência MCP Brasil e próximos passos
 
@@ -93,12 +93,15 @@ TODOs explícitos: condição do produtor e detalhamento do uso das terras/irrig
 
 ## Valor Bruto da Produção · SEAB/DERAL
 
-A seção do VBP fica em Agropecuária, com um resumo também em Economia / PIB. A interface e a Economia compartilham os mesmos valores no módulo agriculture/deralVbp.ts.
+A seção do VBP fica em Agropecuária, com um resumo também em Economia / PIB. A interface e a Economia importam o mesmo snapshot oficial `public/data/deral-vbp.json` por meio de `src/modules/agriculture/deralVbp.ts`.
 
 - Fonte: [SEAB/DERAL — VBP](https://www.agricultura.pr.gov.br/vbp), cálculo anual com produção municipal e preços recebidos pelos produtores.
 - Turvo: R$ 465.530.167,45 em 2024 e R$ 504.433.719,31 em 2025; publicações definitivas vinculadas na página.
 - Paraná: R$ 213.058.602.746,39 em 2025, usado apenas como denominador da participação municipal.
-- Conferência manual em 10/12/2026; revisão anual. A atualização automatizada ainda não está integrada.
+- A rotina mensal consulta a página da SEAB e processa os arquivos definitivos de 2020 ao ano mais recente. Identifica Turvo pelo código IBGE 4127965, valida a declaração de dados definitivos, campos, valores, soma dos produtos e total/rank na aba oficial quando disponível. O snapshot anterior é preservado se a fonte falhar ou divergir.
+- O catálogo recebe um indicador DERAL no módulo Agropecuária. A página mostra os dez produtos de maior VBP, áreas, produção e participação no total municipal. Economia reutiliza o mesmo snapshot e exibe sua data de coleta.
+- A orientação da Secretaria Municipal de Agricultura é priorizar DERAL para o VBP local. O IBGE permanece complementar para séries e conceitos próprios (PAM, PPM, Censo). Não fazemos média, substituição automática ou soma entre fontes. Relações produto a produto com IBGE ficam pendentes de validação explícita de cobertura, unidade e classificação.
+- Os valores anuais são nominais; a variação não desconta inflação. O total estadual é a soma dos municípios da mesma planilha, usada como denominador consistente.
 - O VBP não equivale ao valor da produção da PAM: a cobertura e a metodologia diferem. Não somar VBP, PAM, PPM, PEVS, VAB ou PIB. A variação entre anos é nominal e não desconta inflação.
 
 ## Verificação desta entrega

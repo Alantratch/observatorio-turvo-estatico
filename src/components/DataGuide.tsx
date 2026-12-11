@@ -69,6 +69,7 @@ export function DataCatalog({data}: {data: Dataset}) {
         <h3><a href={`#${group.id}`}>{group.title} <ArrowRight size={15} aria-hidden="true"/></a></h3>
         <p>{group.description} <strong>Fonte:</strong> {group.source}.</p>
         <a href={dataUrl(group.file)} download>Baixar base de {group.title} (JSON)</a>
+        {group.id==='agriculture'&&<p><a href={dataUrl('deral-vbp.json')} download>Baixar histórico e detalhamento do VBP SEAB/DERAL (JSON)</a></p>}
       </li>)}</ul>
     </section>
   </div>;

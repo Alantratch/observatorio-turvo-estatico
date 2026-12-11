@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - name: Validar todos os snapshots sem consultas externas
         run: |
-          for module in all employment education health agriculture social environment; do
+          for module in all employment education health agriculture deral-vbp social environment; do
             python scripts/etl.py --module "$module" --offline
           done
       - run: npm run build
