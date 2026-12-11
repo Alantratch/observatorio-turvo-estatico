@@ -20,3 +20,12 @@ test('a interface não usa as cores amarelas antigas nos avisos e painéis',()=>
   .map(p=>readFileSync(join(root,p),'utf8')).join('\n').toLowerCase();
  assert.doesNotMatch(css,/#(?:eadfbe|fbf7eb|705d32|e4dfca|faf8f0|f5f4ec|e8e2cb|fff3df)\b/);
 });
+
+test('menu lateral fechado é invisível para o teclado somente na largura móvel',()=>{
+ const css=readFileSync(join(root,'style.css'),'utf8');
+ const mobile=css.split('@media (max-width: 760px) {')[1]?.split('@media')[0];
+ assert.ok(mobile,'regras da navegação móvel');
+ assert.match(mobile,/\.sidebar\s*\{[^}]*\bdisplay:\s*none\b/);
+ assert.match(mobile,/\.sidebar\.open\s*\{[^}]*\bdisplay:\s*flex\b/);
+ assert.doesNotMatch(css.split('@media (max-width: 760px) {')[0],/\.sidebar\s*\{[^}]*\bdisplay:\s*none\b/);
+});
