@@ -12,7 +12,7 @@ Turvo/PR: código IBGE **4127965**. Em outras bases, o identificador pode ter se
 | Assistência Social | MDS/SAGICAD/SNAS · serviço municipal RI/VIS DATA, CadSUAS, Censo SUAS e RMA | [Fontes e endpoints](modulos/assistencia-social.md) | Integrado; referências próprias, somente agregados seguros |
 | Finanças | Tesouro / SICONFI | https://siconfi.tesouro.gov.br/ | TODO; demonstração |
 | Meio Ambiente | MapBiomas, INPE, ANA, IBGE e MMA/CNUC | [Fontes e endpoints](modulos/meio-ambiente.md) | Cobertura, fogo, estações, bioma e interseções de UCs integrados |
-| Agropecuária | IBGE PAM / PPM / PEVS e Censo | [Fontes](modulos/agropecuaria.md) | Integrado |
+| Agropecuária | IBGE PAM / PPM / PEVS e Censo; SEAB/DERAL VBP | [Fontes](modulos/agropecuaria.md) | Integrado; VBP com conferência manual anual |
 
 ## Consultas SIDRA
 
