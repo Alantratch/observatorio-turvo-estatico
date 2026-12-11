@@ -14,23 +14,109 @@
   font-display: swap;
   src: url('@fontsource-variable/public-sans/files/public-sans-latin-wght-italic.woff2') format('woff2');
 }
-:root { --font-ui: 'Public Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-
+:root {
+  --font-ui: 'Public Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-body: max(16px, 1rem);
+  --text-meta: max(14px, .875rem);
+  --text-chart: max(12px, .75rem);
+  --text-section: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-subheading: max(16px, 1rem);
+}
 body, button, input, select, textarea, svg text { font-family: var(--font-ui); }
-body { letter-spacing: 0; }
-.app main :is(.page-title h1,.turvo-intro h1) { font-weight: 750; letter-spacing: -.045em; }
-.app main :is(h2,h3) { letter-spacing: -.025em; }
-.app .sidebar nav a { font-size: max(13px, .8125rem); }
-.app main :is(.page-title p,.turvo-intro-lead,.data-guide .panel > p) {
-  font-size: max(15px,.9375rem);
+body { font-size: var(--text-body); line-height: 1.55; letter-spacing: 0; }
+
+/* The content ID keeps shared rules effective even when lazy module CSS loads later. */
+.app #content :is(.page-title h1,.turvo-intro h1) {
+  font-weight: 750;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+}
+.app #content :is(h2,h3) { letter-spacing: -.02em; }
+.app #content :is(.section-title h2,.panel h2,.turvo-brief h2,.turvo-explore h2) {
+  font-size: var(--text-section);
+  line-height: 1.25;
+}
+.app #content :is(.panel h3,.theme-group h3,.turvo-theme h3,.turvo-metric h3) {
+  font-size: var(--text-subheading);
+  line-height: 1.35;
+}
+.app #content :is(p, .prose li, .data-guide .panel > p) {
+  font-size: var(--text-body);
   line-height: 1.6;
 }
-.app main :is(table, table caption, table th, table td, table :is(a,small), .indicator .source, .module-status) {
+.app #content :is(table, table caption, table th, table td, table :is(a,small,p), .indicator .source, .module-status) {
   font-size: max(14px,.875rem);
   line-height: 1.45;
 }
-.app main :is(table,.indicator strong,.turvo-metric-value,.recharts-text) {
+.app #content :is(
+  small, summary, figcaption, label, dt, dd, .eyebrow, .breadcrumb, .location-pill,
+  .section-title > span, .panel-heading > span, .card-top, .card-title, .card-meta,
+  .card-bottom, .badge, .unit, .source, .notice, .collection-note, .empty,
+  .metadata-list dl > div, .theme-link, .overview-themes .section-title > a,
+  .turvo-kicker, .turvo-metric-period, .turvo-metric-measure, .turvo-metric-notice,
+  .turvo-metric-actions details, .turvo-metric-actions details p,
+  .eco-metric > p, .eco-source, .eco-muted, .eco-highlight p,
+  .pop-concept, .pop-more, .pop-source-detail, .pop-source-detail p, .pop-callout,
+  .pop-method, .pop-estimates p, .pop-pyramid-heading, .pop-pyramid-heading span,
+  .pop-map > span, .emp-metric > p, .emp-source, .emp-muted, .emp-latest span,
+  .env-card > span, .env-card p, .env-source, .env-facts span, .env-pending,
+  .social-unit, .social-status, .social-meta, .social-filter, .social-chart-unit,
+  .social-network-counts span, .social-pending details, .agri-badges span, .agri-source,
+  .edu-card span, .edu-card p, .edu-filters p, .edu-resources article > div,
+  .health-muted, .health-card > span, .health-card p, .health-pending > span,
+  .health-bars span, .health-bars b, .health-ubs li, .health-ubs span,
+  .health-bed-cards span, .health-map-select, .health-map-detail p,
+  .health-source-detail dl, .catalog-topic, .catalog-context, .catalog-results details
+) { font-size: var(--text-meta); line-height: 1.5; }
+.app #content :is(.health-source,.health-map-legend) {
+  font-size: var(--text-meta) !important; /* replace legacy module !important */
+}
+.app #content :is(button, input, select, textarea, .download-button,
+  .turvo-intro-links a,.turvo-metric-actions a,.turvo-theme a,
+  .eco-download,.pop-download,.emp-download,.edu-download,.health-download,
+  .env-nav a,.agri-downloads a,.emp-downloads a,.edu-downloads a,.health-downloads a,
+  .social-downloads a,.catalog-themes li > a,.catalog-downloads > a,
+  .health-pending a,.health-source-detail > a
+) { font-size: var(--text-meta); }
+.app #content :is(.recharts-cartesian-axis-tick text,.recharts-polar-angle-axis-tick text,
+  .recharts-legend-item-text,.recharts-default-tooltip) { font-size: var(--text-chart); }
+.app #content :is(table,.indicator strong,.turvo-metric-value,.card-value,.recharts-text) {
   font-variant-numeric: tabular-nums;
 }
-.app main table thead th { white-space: normal; }
-.app main .turvo-metric-period { font-size: max(14px,.875rem); }
+.app #content table thead th { white-space: normal; }
+.app #content :is(.table-wrap,.table-scroll,.table-container) { min-width: 0; max-width: 100%; overflow-x: auto; }
+.app #content :is(.turvo-intro-copy,.page-title > div,.card,.panel,.turvo-metric) { min-width: 0; }
+.app #content :is(.badge,.pop-more) { white-space: normal; }
+.app #content .turvo-metric-value { letter-spacing: -.025em; }
+.app #content footer { font-size: var(--text-meta); line-height: 1.5; }
+.app .sidebar nav a { font-size: var(--text-meta); min-height: 44px; }
+.app .sidebar :is(.nav-group-title,.side-label,.nav-number,.side-foot,.side-foot p) {
+  font-size: var(--text-meta);
+  letter-spacing: .025em;
+}
+.app .sidebar .brand { gap: 9px; padding-inline: 4px; }
+.app .sidebar .brand span { min-width: 0; letter-spacing: .035em; }
+.app .sidebar nav a svg { flex: none; }
+.app .topbar { font-size: var(--text-meta); }
+.app .topbar > a { min-height: 44px; }
+@media (max-width: 1100px) {
+  .app .sidebar .brand-logo { width: 64px; height: 64px; }
+}
+@media (max-width: 760px) {
+  .app .sidebar:not(.open) { visibility: hidden; }
+  .app .sidebar.open { visibility: visible; }
+  .app .topbar { gap: 8px; padding-inline: 12px; }
+  .app .menu-button { width: 44px; height: 44px; }
+  .app .topbar > a { min-width: 44px; justify-content: center; }
+  .app #content :is(input, select, textarea) { font-size: var(--text-body); }
+  .app #content :is(.turvo-metric-actions a,.turvo-metric-actions summary,
+    .download-button,.eco-download,.pop-download,.emp-download,.edu-download,.health-download) {
+    min-height: 44px;
+  }
+  .app #content .turvo-metric-actions summary { display: list-item; align-content: center; }
+}
+@media (max-width: 440px) {
+  .app #content .turvo-intro h1 { font-size: clamp(2rem, 10vw, 2.5rem); line-height: 1.08; }
+  .app #content .cards { grid-template-columns: minmax(0,1fr); }
+  .app #content .turvo-metric-value { font-size: clamp(2rem, 9vw, 2.5rem); }
+}
