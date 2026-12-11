@@ -82,7 +82,7 @@
 4127965;Turvo;AQUA_M-T;2026-09;1;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202609.csv;202609;2026-10-07T18:19:30.573244+00:00;focos de calor
 4127965;Turvo;AQUA_M-T;2026-10;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202610.csv;202610;2026-11-05T17:29:00.607894+00:00;focos de calor
 4127965;Turvo;AQUA_M-T;2026-11;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202611.csv;202611;2026-12-04T06:58:44.937773+00:00;focos de calor
-4127965;Turvo;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-04T06:58:44.937773+00:00;focos de calor
+4127965;Turvo;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-11T02:45:10.837704+00:00;focos de calor
 4109401;Guarapuava;AQUA_M-T;2020-01;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4109401;Guarapuava;AQUA_M-T;2020-02;1;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4109401;Guarapuava;AQUA_M-T;2020-03;7;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
@@ -166,7 +166,7 @@
 4109401;Guarapuava;AQUA_M-T;2026-09;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202609.csv;202609;2026-10-07T18:19:30.573244+00:00;focos de calor
 4109401;Guarapuava;AQUA_M-T;2026-10;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202610.csv;202610;2026-11-05T17:29:00.607894+00:00;focos de calor
 4109401;Guarapuava;AQUA_M-T;2026-11;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202611.csv;202611;2026-12-04T06:58:44.937773+00:00;focos de calor
-4109401;Guarapuava;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-04T06:58:44.937773+00:00;focos de calor
+4109401;Guarapuava;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-11T02:45:10.837704+00:00;focos de calor
 4119608;Pitanga;AQUA_M-T;2020-01;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4119608;Pitanga;AQUA_M-T;2020-02;1;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4119608;Pitanga;AQUA_M-T;2020-03;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
@@ -250,7 +250,7 @@
 4119608;Pitanga;AQUA_M-T;2026-09;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202609.csv;202609;2026-10-07T18:19:30.573244+00:00;focos de calor
 4119608;Pitanga;AQUA_M-T;2026-10;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202610.csv;202610;2026-11-05T17:29:00.607894+00:00;focos de calor
 4119608;Pitanga;AQUA_M-T;2026-11;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202611.csv;202611;2026-12-04T06:58:44.937773+00:00;focos de calor
-4119608;Pitanga;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-04T06:58:44.937773+00:00;focos de calor
+4119608;Pitanga;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-11T02:45:10.837704+00:00;focos de calor
 4113254;Laranjal;AQUA_M-T;2020-01;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4113254;Laranjal;AQUA_M-T;2020-02;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
 4113254;Laranjal;AQUA_M-T;2020-03;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/EstadosBr_sat_ref/PR/focos_br_pr_ref_2020.zip;2020;2026-10-07T18:19:30.573244+00:00;focos de calor
@@ -334,4 +334,4 @@
 4113254;Laranjal;AQUA_M-T;2026-09;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202609.csv;202609;2026-10-07T18:19:30.573244+00:00;focos de calor
 4113254;Laranjal;AQUA_M-T;2026-10;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202610.csv;202610;2026-11-05T17:29:00.607894+00:00;focos de calor
 4113254;Laranjal;AQUA_M-T;2026-11;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202611.csv;202611;2026-12-04T06:58:44.937773+00:00;focos de calor
-4113254;Laranjal;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-04T06:58:44.937773+00:00;focos de calor
+4113254;Laranjal;AQUA_M-T;2026-12;0;True;INPE;https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv;202612;2026-12-11T02:45:10.837704+00:00;focos de calor

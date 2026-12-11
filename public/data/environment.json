@@ -393,7 +393,7 @@
       "dataset": "Programa Queimadas — satélite de referência",
       "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv",
       "reference": "202612",
-      "collectedAt": "2026-12-04T06:58:44.937773+00:00",
+      "collectedAt": "2026-12-11T02:45:10.837704+00:00",
       "unit": "focos de calor",
       "municipalityCodes": [
         "4127965",
@@ -404,7 +404,7 @@
       "satellite": "AQUA_M-T",
       "catalogUrl": "https://data.inpe.br/queimadas/pages/secao_downloads/dados-abertos/",
       "transformation": "Filtro código IBGE (mensal) ou nome+UF (anual de referência); somente AQUA_M-T; deduplicação pelo ID oficial; UTC.",
-      "sha256": "3606ebf877f0bfab3124a2f9fc9927ba748ac95dd9afcfef35d1ba6c4d61a04d"
+      "sha256": "db262d4140d59f320a7042036e8e38aac32b18a77f07988adb6c944791e960e1"
     },
     {
       "id": "land",
@@ -6806,7 +6806,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-03",
+        "reference": "2026-12-09",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -6862,7 +6862,7 @@
             "count": 4,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-03",
+            "through": "2026-12-09",
             "per1000Km2": 4.273330783579299
           }
         ],
@@ -7293,7 +7293,7 @@
           "count": 4,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-03",
+          "through": "2026-12-09",
           "per1000Km2": 4.273330783579299
         },
         "previousYear": {
@@ -10871,7 +10871,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-03",
+        "reference": "2026-12-09",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -10927,7 +10927,7 @@
             "count": 14,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-03",
+            "through": "2026-12-09",
             "per1000Km2": 4.424928403078106
           }
         ],
@@ -11358,7 +11358,7 @@
           "count": 14,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-03",
+          "through": "2026-12-09",
           "per1000Km2": 4.424928403078106
         },
         "previousYear": {
@@ -15039,7 +15039,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-03",
+        "reference": "2026-12-09",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -15095,7 +15095,7 @@
             "count": 2,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-03",
+            "through": "2026-12-09",
             "per1000Km2": 1.1852174933361148
           }
         ],
@@ -15526,7 +15526,7 @@
           "count": 2,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-03",
+          "through": "2026-12-09",
           "per1000Km2": 1.1852174933361148
         },
         "previousYear": {
@@ -18590,7 +18590,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-03",
+        "reference": "2026-12-09",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -18646,7 +18646,7 @@
             "count": 0,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-03",
+            "through": "2026-12-09",
             "per1000Km2": 0.0
           }
         ],
@@ -19077,7 +19077,7 @@
           "count": 0,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-03",
+          "through": "2026-12-09",
           "per1000Km2": 0.0
         },
         "previousYear": {
@@ -19107,7 +19107,7 @@
   ],
   "fire": {
     "status": "real",
-    "reference": "2026-12-03",
+    "reference": "2026-12-09",
     "satellite": "AQUA_M-T",
     "annual": [
       {
@@ -19163,7 +19163,7 @@
         "count": 4,
         "complete": false,
         "coverageMonths": 12,
-        "through": "2026-12-03",
+        "through": "2026-12-09",
         "per1000Km2": 4.273330783579299
       }
     ],
@@ -19594,7 +19594,7 @@
       "count": 4,
       "complete": false,
       "coverageMonths": 12,
-      "through": "2026-12-03",
+      "through": "2026-12-09",
       "per1000Km2": 4.273330783579299
     },
     "previousYear": {
@@ -21397,8 +21397,8 @@
     ]
   },
   "collection": {
-    "attemptedAt": "2026-12-04T06:58:44.937773+00:00",
-    "lastSuccessAt": "2026-12-04T06:58:44.937773+00:00",
+    "attemptedAt": "2026-12-11T02:45:10.837704+00:00",
+    "lastSuccessAt": "2026-12-11T02:45:10.837704+00:00",
     "failures": [],
     "policy": "Fontes independentes, transação por publicação. Arquivo INPE faltante preserva todo o bloco Fogo. Falhas ficam no log; snapshot anterior não é substituído por zero."
   }
