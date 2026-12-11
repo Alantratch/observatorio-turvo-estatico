@@ -97,7 +97,7 @@ def validate(data):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument('--module', choices=['all', 'population', 'economy', 'employment', 'education', 'health', 'agriculture', 'social', 'environment', 'finances', 'procurement', 'security'], default='all', help='Atualizar um módulo ou todos')
+    parser.add_argument('--module', choices=['all', 'population', 'economy', 'employment', 'education', 'health', 'agriculture', 'deral-vbp', 'social', 'environment', 'finances', 'procurement', 'security'], default='all', help='Atualizar um módulo ou todos')
     parser.add_argument('--offline', action='store_true', help='Validar snapshot sem consultar APIs')
     parser.add_argument('--environment-source', choices=['all','land','fire','water','protection'], default='all', help='Somente Meio Ambiente: atualização por periodicidade')
     parser.add_argument('--source', choices=['all','rais','caged'], default='all', help='Somente Trabalho: bases independentes')
@@ -129,6 +129,12 @@ def main(argv=None):
     if options.module == 'agriculture':
         from scripts.modules.agriculture import update as update_agriculture
         failures += update_agriculture(DATA, options.offline)['collection']['failures']
+    if options.module in ('agriculture', 'deral-vbp'):
+        from scripts.modules.deral_vbp import update as update_deral_vbp
+        try:
+            update_deral_vbp(DATA, options.offline)
+        except Exception as e:
+            failures.append(f'deral-vbp: {type(e).__name__}: {e}')
     if options.module == 'social':
         from scripts.modules.social import update as update_social
         failures += update_social(DATA, options.offline, options.force, options.cache)['collection']['failures']

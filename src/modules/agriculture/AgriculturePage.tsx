@@ -1,5 +1,5 @@
 import {ModuleSectionNav} from '../../components/ModuleSectionNav';
-import {DERAL_VBP} from './deralVbp';
+import {DERAL_VBP, DERAL_VBP_LATEST, DERAL_VBP_PREVIOUS, DERAL_VBP_CHECKED_AT} from './deralVbp';
 import { useEffect, useState } from "react";
 import type { AgricultureData, ProductBlock } from "./types";
 import {
@@ -522,19 +522,19 @@ function Content({ data }: { data: AgricultureData }) {
       >
         <div className="agri-cards">
           <article>
-            <span>VBP de Turvo · 2025</span>
-            <strong>{format(DERAL_VBP.series[1].turvo, "R$")}</strong>
+            <span>VBP de Turvo · {DERAL_VBP_LATEST.year}</span>
+            <strong>{format(DERAL_VBP_LATEST.turvo, "R$")}</strong>
             <small>Valor nominal publicado pelo DERAL</small>
           </article>
           <article>
             <span>Variação nominal</span>
-            <strong>{format(((DERAL_VBP.series[1].turvo / DERAL_VBP.series[0].turvo) - 1) * 100, "%")}</strong>
-            <small>2024 → 2025 · sem correção pela inflação</small>
+            <strong>{DERAL_VBP_PREVIOUS ? format(((DERAL_VBP_LATEST.turvo / DERAL_VBP_PREVIOUS.turvo) - 1) * 100, "%") : "—"}</strong>
+            <small>{DERAL_VBP_PREVIOUS ? `${DERAL_VBP_PREVIOUS.year} → ${DERAL_VBP_LATEST.year}` : "Histórico ainda indisponível"} · sem correção pela inflação</small>
           </article>
           <article>
             <span>Parcela do VBP estadual</span>
-            <strong>{format((DERAL_VBP.series[1].turvo / DERAL_VBP.series[1].parana!) * 100, "%")}</strong>
-            <small>Turvo ÷ Paraná · 2025</small>
+            <strong>{format((DERAL_VBP_LATEST.turvo / DERAL_VBP_LATEST.parana) * 100, "%")}</strong>
+            <small>Turvo ÷ Paraná · {DERAL_VBP_LATEST.year}</small>
           </article>
         </div>
         <div className="table-wrap">
@@ -546,7 +546,7 @@ function Content({ data }: { data: AgricultureData }) {
                 <tr key={row.year}>
                   <th scope="row">{row.year}</th>
                   <td>{format(row.turvo, "R$")}</td>
-                  <td><a href={row.url} target="_blank" rel="noreferrer">{row.publication}</a></td>
+                  <td><a href={row.url} target="_blank" rel="noreferrer">Arquivo definitivo VBP {row.year}</a></td>
                 </tr>
               ))}
             </tbody>
@@ -556,8 +556,22 @@ function Content({ data }: { data: AgricultureData }) {
           O VBP é uma medida anual de valor bruto da produção com metodologia e cobertura próprias da SEAB/DERAL. Ele complementa as séries da PAM, PPM e PEVS, mas não deve ser somado a elas, ao VAB ou ao PIB. Valores nominais de anos diferentes não descontam a inflação.
         </p>
         <p>
-          A série do DERAL é conferida manualmente em {DERAL_VBP.checkedAt}; atualização automatizada ainda não integrada. Para ver a relação com o PIB municipal, consulte também <a href="#economy">Economia / PIB</a>.
+          O DERAL é a referência principal deste módulo para o VBP municipal, conforme a prática informada pela Secretaria Municipal de Agricultura. O IBGE permanece como fonte complementar para séries e conceitos próprios; os valores de pesquisas diferentes não são somados nem tratados como equivalentes. Última coleta registrada: {DERAL_VBP_CHECKED_AT}. Para ver a relação com o PIB municipal, consulte também <a href="#economy">Economia / PIB</a>.
         </p>
+        <h3>Produtos que mais compõem o VBP de Turvo · {DERAL_VBP_LATEST.year}</h3>
+        <p className="agri-muted">Participação calculada sobre o total municipal publicado pelo DERAL. Área e produção são exibidas como aparecem na planilha oficial.</p>
+        <div className="table-wrap">
+          <table>
+            <caption>Dez maiores valores por produto · SEAB/DERAL</caption>
+            <thead><tr><th scope="col">Produto</th><th scope="col">Grupo</th><th scope="col">Área (ha)</th><th scope="col">Produção</th><th scope="col">VBP</th><th scope="col">% do total</th></tr></thead>
+            <tbody>{DERAL_VBP_LATEST.products.slice(0, 10).map((product) => (
+              <tr key={`${product.cultureCode}-${product.name}`}>
+                <th scope="row">{product.name}</th><td>{product.group || "—"}</td><td>{product.areaHa !== null ? format(product.areaHa) : "—"}</td>
+                <td>{product.production !== null ? `${format(product.production)} ${product.unit}` : "—"}</td><td>{format(product.vbp, "R$")}</td><td>{format(product.sharePercent, "%")}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
         <p className="agri-muted"><a href={DERAL_VBP.sourceUrl} target="_blank" rel="noreferrer">SEAB/DERAL · metodologia e arquivos anuais</a></p>
       </Section>
       <Comparison data={data} />

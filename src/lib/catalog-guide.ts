@@ -11,7 +11,7 @@ export const themeDatasets = [
   {id:'social', title:'Assistência social', file:'social.json', method:'assistencia-social', source:'Ministério do Desenvolvimento e Assistência Social (MDS)', description:'Rede de atendimento e números agregados sobre famílias e benefícios.', terms:'cras creas bolsa família cadúnico'},
   {id:'security', title:'Segurança pública', file:'security.json', method:'seguranca', source:'Secretaria da Segurança Pública do Paraná', description:'Ocorrências registradas e comparações disponíveis no módulo.', terms:'crime ocorrência polícia'},
   {id:'environment', title:'Meio ambiente', file:'environment.json', method:'meio-ambiente', source:'MapBiomas, INPE, ANA, IBGE e CNUC', description:'Cobertura da terra, focos de calor, estações e áreas protegidas.', terms:'vegetação floresta rios fogo água'},
-  {id:'agriculture', title:'Agropecuária', file:'agriculture.json', method:'agropecuaria', source:'IBGE', description:'Lavouras, rebanhos e produção rural.', terms:'lavoura agricultura leite bovinos produção rural'},
+  {id:'agriculture', title:'Agropecuária', file:'agriculture.json', method:'agropecuaria', source:'IBGE e SEAB/DERAL', description:'Lavouras, rebanhos, produção rural e Valor Bruto da Produção (VBP).', terms:'lavoura agricultura leite bovinos produção rural vbp deral soja erva-mate'},
 ] as const;
 
 export const normalizeCatalogText = (text: string) => text

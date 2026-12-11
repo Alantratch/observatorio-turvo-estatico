@@ -1,4 +1,4 @@
-name: Atualizar Agropecuária IBGE
+name: Atualizar Agropecuária IBGE e DERAL
 on:
   schedule:
     - cron: '43 11 9 * *'
@@ -27,11 +27,16 @@ jobs:
         id: collect
         continue-on-error: true
         run: python scripts/etl.py --module agriculture
+      - name: Coletar VBP definitivo SEAB/DERAL
+        id: deral
+        continue-on-error: true
+        run: python scripts/etl.py --module deral-vbp
       - run: python scripts/etl.py --module agriculture --offline
+      - run: python scripts/etl.py --module deral-vbp --offline
       - name: Detectar mudanças nos arquivos do módulo
         id: changes
         run: |
-          git add -- 'public/data/agriculture.json' 'public/data/agriculture' 'public/data/exports/agriculture-*.csv' 'public/data/indicators.json'
+          git add -- 'public/data/agriculture.json' 'public/data/agriculture' 'public/data/deral-vbp.json' 'public/data/exports/agriculture-*.csv' 'public/data/indicators.json'
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
@@ -53,9 +58,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'data: atualizar PAM PPM PEVS e Censo Agropecuário'
+          git commit -m 'data: atualizar DERAL e bases agropecuárias'
           # Push normal: se main avançar durante a coleta, falhar sem sobrescrever.
           git push origin HEAD:main
       - name: Sinalizar coleta com falha após preservar snapshot
-        if: always() && steps.collect.outcome == 'failure'
+        if: always() && (steps.collect.outcome == 'failure' || steps.deral.outcome == 'failure')
         run: exit 1

@@ -6,7 +6,7 @@ import {loadEconomy,narratives,currency,compactCurrency,percent,collectedDate} f
 import {Summary,Section,SourceNote,DownloadLink,HistoryTable,EconomyComparison,Methodology} from './EconomyComponents';
 import {GdpHistoryChart,SectorCompositionChart,SectorHistoryChart} from './EconomyCharts';
 import './economy.css';
-import {DERAL_VBP} from '../agriculture/deralVbp';
+import {DERAL_VBP_LATEST, DERAL_VBP_CHECKED_AT} from '../agriculture/deralVbp';
 export default function EconomyPage({comparisonOnly=false}:{comparisonOnly?:boolean}) {
  const [data,setData]=useState<EconomyData>(),[error,setError]=useState(''),[retry,setRetry]=useState(0),[variation,setVariation]=useState(false);
  useEffect(()=>{const controller=new AbortController();setError('');setData(undefined);loadEconomy(controller.signal).then(setData).catch(e=>{if(e.name!=='AbortError')setError(e.message);});return()=>controller.abort();},[retry]);
@@ -42,10 +42,10 @@ export default function EconomyPage({comparisonOnly=false}:{comparisonOnly?:bool
   <EconomyComparison data={data}/>
   <Section id="eco-rural" number="06" title="Produção rural em Turvo" description="Um indicador do valor da produção agropecuária municipal, calculado pela SEAB/DERAL.">
    <div className="cards eco-cards">
-    <article className="indicator eco-metric"><div className="card-top"><span>VBP · DERAL</span><span className="badge real">2025</span></div><strong>{compactCurrency(DERAL_VBP.series[1].turvo)}</strong><div className="unit">Valor bruto da produção</div><p>{currency(DERAL_VBP.series[1].turvo)} · conferência manual em {DERAL_VBP.checkedAt}</p></article>
+    <article className="indicator eco-metric"><div className="card-top"><span>VBP · DERAL</span><span className="badge real">{DERAL_VBP_LATEST.year}</span></div><strong>{compactCurrency(DERAL_VBP_LATEST.turvo)}</strong><div className="unit">Valor bruto da produção</div><p>{currency(DERAL_VBP_LATEST.turvo)} · última coleta registrada em {DERAL_VBP_CHECKED_AT}</p></article>
    </div>
    <p className="eco-callout">O VBP inclui atividades além das culturas da PAM e usa metodologia própria. Não equivale ao PIB ou ao VAB e não deve ser somado a eles.</p>
-   <p className="eco-source"><a href="#agriculture">Ver série 2024–2025, participação estadual, publicações e metodologia no módulo Agropecuária ↗</a></p>
+   <p className="eco-source"><a href="#agriculture">Ver série DERAL, produtos, participação estadual e metodologia no módulo Agropecuária ↗</a></p>
   </Section>
   <Section id="eco-business" number="07" title="Empreendedorismo e pequenos negócios" description="Sebrae · ambiente empresarial e apoio ao empreendedor de Turvo.">
    <p>Em 18 de junho de 2024, o Sebrae/PR e a Associação Comercial e Empresarial de Turvo inauguraram um Ponto de Atendimento ao Empreendedor, com serviços de orientação e capacitação para pequenos negócios.</p>
