@@ -51,7 +51,8 @@ try {
         check(stats.themeColors === 1,label,'theme-color duplicado');
         check(!stats.loadError,label,'falha ao carregar indicadores');
         if (route === 'overview' && viewport.width <= 440) {
-          const menu = page.getByRole('button',{name:'Abrir navegação'});
+          const menu = page.locator('.menu-button');
+          check(await menu.getAttribute('aria-label') === 'Abrir navegação',label,'rótulo inicial do menu incorreto');
           const box = await menu.boundingBox();
           check(box && box.width >= 44 && box.height >= 44,label,'alvo do menu menor que 44 px');
           check(!(await page.locator('.sidebar').isVisible()),label,'menu fechado ainda visível');
