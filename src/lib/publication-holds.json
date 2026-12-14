@@ -1,0 +1,12 @@
+{
+  "procurement": {
+    "source": "Portal da Transparência de Turvo",
+    "url": "https://turvopr.equiplano.com.br:7069/transparencia/contratos",
+    "files": ["procurement.json", "exports/procurement.csv"]
+  },
+  "security": {
+    "source": "Secretaria da Segurança Pública do Paraná",
+    "url": "https://www.seguranca.pr.gov.br/",
+    "files": ["security.json", "exports/security.csv"]
+  }
+}
