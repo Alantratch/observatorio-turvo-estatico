@@ -393,7 +393,7 @@
       "dataset": "Programa Queimadas — satélite de referência",
       "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv",
       "reference": "202612",
-      "collectedAt": "2026-12-11T02:45:10.837704+00:00",
+      "collectedAt": "2026-12-15T10:10:46.066239+00:00",
       "unit": "focos de calor",
       "municipalityCodes": [
         "4127965",
@@ -404,7 +404,7 @@
       "satellite": "AQUA_M-T",
       "catalogUrl": "https://data.inpe.br/queimadas/pages/secao_downloads/dados-abertos/",
       "transformation": "Filtro código IBGE (mensal) ou nome+UF (anual de referência); somente AQUA_M-T; deduplicação pelo ID oficial; UTC.",
-      "sha256": "db262d4140d59f320a7042036e8e38aac32b18a77f07988adb6c944791e960e1"
+      "sha256": "bcee7e89b5b6f93552b91b0596aca26367de03ce0fbe331e3f047e49f7a3a7f1"
     },
     {
       "id": "land",
@@ -433,7 +433,7 @@
       "dataset": "Poligonais CNUC e biomas IBGE",
       "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_unidades_conserva%C3%A7%C3%A3o_mma_a/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=-51.7793%2C-25.177%2C-51.2944%2C-24.7549&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=uc_id%2Ccd_cnuc%2Cnome_uc%2Cesfera%2Ccategoria%2Cgrupo%2Cmunicipio%2Corg_gestor%2Cdt_sync&outSR=4326&returnGeometry=true&resultRecordCount=2000",
       "reference": "Sincronização 2026-08-11",
-      "collectedAt": "2026-11-16T18:22:21.933542+00:00",
+      "collectedAt": "2026-12-15T10:10:46.066239+00:00",
       "unit": "ha; unidades",
       "municipalityCodes": [
         "4127965"
@@ -6806,7 +6806,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-09",
+        "reference": "2026-12-14",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -6862,7 +6862,7 @@
             "count": 4,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-09",
+            "through": "2026-12-14",
             "per1000Km2": 4.273330783579299
           }
         ],
@@ -7293,7 +7293,7 @@
           "count": 4,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-09",
+          "through": "2026-12-14",
           "per1000Km2": 4.273330783579299
         },
         "previousYear": {
@@ -10871,7 +10871,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-09",
+        "reference": "2026-12-14",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -10927,7 +10927,7 @@
             "count": 14,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-09",
+            "through": "2026-12-14",
             "per1000Km2": 4.424928403078106
           }
         ],
@@ -11358,7 +11358,7 @@
           "count": 14,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-09",
+          "through": "2026-12-14",
           "per1000Km2": 4.424928403078106
         },
         "previousYear": {
@@ -15039,7 +15039,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-09",
+        "reference": "2026-12-14",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -15095,7 +15095,7 @@
             "count": 2,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-09",
+            "through": "2026-12-14",
             "per1000Km2": 1.1852174933361148
           }
         ],
@@ -15526,7 +15526,7 @@
           "count": 2,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-09",
+          "through": "2026-12-14",
           "per1000Km2": 1.1852174933361148
         },
         "previousYear": {
@@ -18590,7 +18590,7 @@
       },
       "fire": {
         "status": "real",
-        "reference": "2026-12-09",
+        "reference": "2026-12-14",
         "satellite": "AQUA_M-T",
         "annual": [
           {
@@ -18646,7 +18646,7 @@
             "count": 0,
             "complete": false,
             "coverageMonths": 12,
-            "through": "2026-12-09",
+            "through": "2026-12-14",
             "per1000Km2": 0.0
           }
         ],
@@ -19077,7 +19077,7 @@
           "count": 0,
           "complete": false,
           "coverageMonths": 12,
-          "through": "2026-12-09",
+          "through": "2026-12-14",
           "per1000Km2": 0.0
         },
         "previousYear": {
@@ -19107,7 +19107,7 @@
   ],
   "fire": {
     "status": "real",
-    "reference": "2026-12-09",
+    "reference": "2026-12-14",
     "satellite": "AQUA_M-T",
     "annual": [
       {
@@ -19163,7 +19163,7 @@
         "count": 4,
         "complete": false,
         "coverageMonths": 12,
-        "through": "2026-12-09",
+        "through": "2026-12-14",
         "per1000Km2": 4.273330783579299
       }
     ],
@@ -19594,7 +19594,7 @@
       "count": 4,
       "complete": false,
       "coverageMonths": 12,
-      "through": "2026-12-09",
+      "through": "2026-12-14",
       "per1000Km2": 4.273330783579299
     },
     "previousYear": {
@@ -21397,8 +21397,8 @@
     ]
   },
   "collection": {
-    "attemptedAt": "2026-12-11T02:45:10.837704+00:00",
-    "lastSuccessAt": "2026-12-11T02:45:10.837704+00:00",
+    "attemptedAt": "2026-12-15T10:10:46.066239+00:00",
+    "lastSuccessAt": "2026-12-15T10:10:46.066239+00:00",
     "failures": [],
     "policy": "Fontes independentes, transação por publicação. Arquivo INPE faltante preserva todo o bloco Fogo. Falhas ficam no log; snapshot anterior não é substituído por zero."
   }
