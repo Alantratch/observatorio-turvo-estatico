@@ -82,7 +82,8 @@ class RefreshTests(unittest.TestCase):
         ):
             self.assertEqual(etl.main([]), 1)
             self.assertEqual(etl.main(['--offline']), 0)
-        for update in (update_finances, update_procurement, update_security):
-            self.assertEqual(update.call_args_list, [call(False), call(True)])
+        self.assertEqual(update_finances.call_args_list, [call(False), call(True)])
+        for update in (update_procurement, update_security):
+            self.assertEqual(update.call_args_list, [call(True)])
         changed = [path.name for path in snapshots if path.read_bytes() != before[path]]
         self.assertEqual(changed, [], 'CLI test must not rewrite public snapshots')

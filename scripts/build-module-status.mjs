@@ -1,3 +1,4 @@
+import holds from '../src/lib/publication-holds.json' with { type: 'json' };
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +29,7 @@ export function summarizeModule(snapshot) {
 export function buildModuleStatuses(dataDir) {
   return Object.fromEntries(Object.entries(moduleSnapshots).map(([id, file]) => {
     const path = resolve(dataDir, file);
-    return [id, existsSync(path) ? summarizeModule(JSON.parse(readFileSync(path, 'utf8'))) : summarizeModule(null)];
+    return [id, !Object.hasOwn(holds, id) && existsSync(path) ? summarizeModule(JSON.parse(readFileSync(path, 'utf8'))) : summarizeModule(null)];
   }));
 }
 

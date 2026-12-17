@@ -1,3 +1,4 @@
+import { publicationHold } from '../lib/publication-holds';
 import {useState} from 'react';
 import {ArrowDownToLine, ArrowRight, Search} from 'lucide-react';
 import {filterPublicIndicators, themeDatasets} from '../lib/catalog-guide';
@@ -65,12 +66,11 @@ export function DataCatalog({data}: {data: Dataset}) {
     <section className="panel" aria-labelledby="catalog-bases">
       <h2 id="catalog-bases">Bases por tema</h2>
       <p>Os dados detalhados ficam separados por assunto. Alguns temas não têm um indicador resumido na busca acima.</p>
-      <ul className="catalog-themes">{grouped.map(group=><li key={group.id}>
+      <ul className="catalog-themes">{grouped.map(group=>{const hold=publicationHold(group.id);return <li key={group.id}>
         <h3><a href={`#${group.id}`}>{group.title} <ArrowRight size={15} aria-hidden="true"/></a></h3>
-        <p>{group.description} <strong>Fonte:</strong> {group.source}.</p>
-        <a href={dataUrl(group.file)} download>Baixar base de {group.title} (JSON)</a>
+        {hold?<><p>Base do Observatório em validação.</p><a href={hold.url}>Consultar {hold.source}</a></>:<><p>{group.description} <strong>Fonte:</strong> {group.source}.</p><a href={dataUrl(group.file)} download>Baixar base de {group.title} (JSON)</a></>}
         {group.id==='agriculture'&&<p><a href={dataUrl('deral-vbp.json')} download>Baixar histórico e detalhamento do VBP SEAB/DERAL (JSON)</a></p>}
-      </li>)}</ul>
+      </li>;})}</ul>
     </section>
   </div>;
 }
@@ -102,7 +102,7 @@ export function DataMethodology() {
       <h2 id="guide-sources">Fontes e critérios por tema</h2>
       <ul className="catalog-themes">{themeDatasets.map(group=><li key={group.id}>
         <h3><a href={`#${group.id}`}>{group.title}</a></h3>
-        <p>{group.source}. {group.description}</p>
+        <p>{publicationHold(group.id) ? 'Base do Observatório em validação. Consulte a fonte oficial indicada na página do tema.' : `${group.source}. ${group.description}`}</p>
         <a href={`${repo}/blob/main/docs/modulos/${group.method}.md`}>Detalhes técnicos de {group.title} no GitHub</a>
       </li>)}</ul>
       <p><a href={repo}>Consultar código e documentação do Observatório no GitHub</a></p>

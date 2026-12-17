@@ -147,13 +147,15 @@ def main(argv=None):
             update_finances(options.offline)
         except Exception as e:
             failures.append(f'finances: {e}')
-    if options.module in ('all', 'procurement'):
+    if not options.offline and options.module in ('procurement', 'security'):
+        parser.error('Base em validação: coleta e publicação suspensas para este módulo.')
+    if options.offline and options.module in ('all', 'procurement'):
         from scripts.modules.procurement import update as update_procurement
         try:
             update_procurement(options.offline)
         except Exception as e:
             failures.append(f'procurement: {e}')
-    if options.module in ('all', 'security'):
+    if options.offline and options.module in ('all', 'security'):
         from scripts.modules.security import update as update_security
         try:
             update_security(options.offline)
