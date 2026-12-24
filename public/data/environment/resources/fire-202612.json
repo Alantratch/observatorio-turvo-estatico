@@ -1,7 +1,7 @@
 {
   "data": {
     "observations": [],
-    "availableThrough": "2026-12-16",
+    "availableThrough": "2026-12-23",
     "reference": "202612",
     "coverage": "monthly-export",
     "satellite": "AQUA_M-T"
@@ -12,7 +12,7 @@
     "dataset": "Programa Queimadas — satélite de referência",
     "url": "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202612.csv",
     "reference": "202612",
-    "collectedAt": "2026-12-17T15:53:56.072121+00:00",
+    "collectedAt": "2026-12-24T16:38:43.297817+00:00",
     "unit": "focos de calor",
     "municipalityCodes": [
       "4127965",
@@ -23,11 +23,11 @@
     "satellite": "AQUA_M-T",
     "catalogUrl": "https://data.inpe.br/queimadas/pages/secao_downloads/dados-abertos/",
     "transformation": "Filtro código IBGE (mensal) ou nome+UF (anual de referência); somente AQUA_M-T; deduplicação pelo ID oficial; UTC.",
-    "sha256": "ae2e195b1a2fbc0a5f1cc772e53165368a61af4fdc800b9a317eb31f1c167b21"
+    "sha256": "ae09d13c0c84ce862a108654373a83003decceabb11ff8a2ddb56ede4bf0611e"
   },
   "http": {
-    "ETag": "\"1947919-662d597c39f80\"",
-    "Last-Modified": "Thu, 17 Dec 2026 14:56:14 GMT",
-    "Content-Length": "26507545"
+    "ETag": "\"2149802-6636268d50640\"",
+    "Last-Modified": "Thu, 24 Dec 2026 14:56:17 GMT",
+    "Content-Length": "34904066"
   }
 }
