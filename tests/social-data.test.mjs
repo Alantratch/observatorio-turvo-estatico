@@ -20,8 +20,21 @@ const snapshot = JSON.parse(
   readFileSync(new URL("../public/data/social.json", import.meta.url), "utf8"),
 );
 test("official social snapshot accepts distinct source periods", () => {
-  assert.equal(parseSocial(snapshot).bolsaFamilia.reference, "202609");
-  assert.equal(snapshot.bpc.reference, "202608");
+  const parsed = parseSocial(snapshot);
+  // These are separate administrative sources; their publication periods
+  // may change independently on any successful monthly collection.
+  for (const [block, field] of [
+    [parsed.cadunico, "families"],
+    [parsed.bolsaFamilia, "families"],
+    [parsed.bpc, "total"],
+  ]) {
+    assert.match(block.reference, /^20\d{2}(0[1-9]|1[0-2])$/);
+    const metric = block[field];
+    const source = parsed.sources.find((s) => s.id === metric.sourceId);
+    assert.ok(source);
+    assert.equal(metric.reference, block.reference);
+    assert.equal(source.reference, block.reference);
+  }
 });
 test("rejects homonymous Turvo SC", () => {
   const d = structuredClone(snapshot);
@@ -60,9 +73,16 @@ test("missing and protected values are distinct from confirmed zero", () => {
   assert.equal(cell({ ...snapshot.cadunico.families, value: 0 }), "0");
 });
 test("narrative distinguishes families and people without causality", () => {
-  const t = narrative(snapshot);
+  // Fixed example for formatting; do not freeze live monthly values.
+  const d = structuredClone(snapshot);
+  d.cadunico.reference = "202609";
+  d.cadunico.families.value = 2995;
+  d.cadunico.people.value = 7696;
+  const t = narrative(d);
+  assert.match(t, /setembro de 2026/);
   assert.match(t, /2\.995 famílias/);
   assert.match(t, /7\.696 pessoas/);
+  assert.ok(narrative(snapshot).includes(reference(snapshot.cadunico.reference)));
   assert.doesNotMatch(t, /mais pobre|porque|gestão reduziu/);
 });
 test("social fetch failure is actionable", async () => {
