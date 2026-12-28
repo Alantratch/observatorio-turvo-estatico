@@ -223,7 +223,11 @@ def resources(text):
     rma = []
     for u in links:
         p = urlparse(u)
-        if p.scheme != "https" or p.netloc != "aplicacoes.mds.gov.br":
+        # The official Censo catalogue now advertises the Rede SUAS host.
+        # Keep the exact HTTPS host allowlist; never accept arbitrary links.
+        if p.scheme != "https" or p.netloc not in {
+            "aplicacoes.mds.gov.br", "redesuas.mds.gov.br"
+        }:
             continue
         m = re.search(r"/censosuas/(20\d{2})/(\d+)_.*\.zip$", p.path, re.I)
         if m and m[2] in TYPES:

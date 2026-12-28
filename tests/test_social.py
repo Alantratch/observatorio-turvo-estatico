@@ -245,6 +245,20 @@ class MdsTests(unittest.TestCase):
         self.assertEqual(year, "2025")
         self.assertEqual(set(urls), {"cras"})
 
+    def test_resource_discovery_accepts_official_redesuas_catalog_links(self):
+        text = (
+            '<a href="https://redesuas.mds.gov.br/censosuas/2025/1_CRAS.zip">CRAS</a>'
+            '<a href="https://redesuas.mds.gov.br/censosuas/2025/2_CREAS.zip">CREAS</a>'
+            '<a href="https://redesuas.mds.gov.br/censosuas/2025/RMA-novo/RMA_CRAS_Criterios_2025_divulgacao_150526.xlsx">RMA</a>'
+            '<a href="https://redesuas.mds.gov.br.evil.example/censosuas/2026/1_CRAS.zip">fake</a>'
+            '<a href="http://redesuas.mds.gov.br/censosuas/2026/1_CRAS.zip">insecure</a>'
+        )
+        year, urls, rma = mds.resources(text)
+        self.assertEqual(year, "2025")
+        self.assertEqual(set(urls), {"cras", "creas"})
+        self.assertEqual(rma[0], "2025")
+        self.assertTrue(rma[1].startswith("https://redesuas.mds.gov.br/"))
+
     def test_service_dictionary_future_edition_not_assumed(self):
         with self.assertRaisesRegex(ValueError, "Dicionário"):
             mds.institutional([unit_row()], "cras", "2026", "censo-cras")
