@@ -1,5 +1,7 @@
 # Contratações Públicas e Licitações (PNCP / Lei 14.133/2021)
 
+> **Publicação suspensa.** A base legada foi montada a partir de uma lista fixa no código e não comprova coleta oficial. Está preservada para auditoria no repositório, sem downloads ou indicadores no site. As seções abaixo descrevem o formato legado, não um serviço disponível.
+
 Módulo estático de compras públicas, licitações homologadas e contratos vigentes do município de Turvo/PR (CNPJ 78.279.973/0001-07).
 
 - **Fonte**: Portal Nacional de Contratações Públicas (PNCP) e Portal da Transparência Municipal.

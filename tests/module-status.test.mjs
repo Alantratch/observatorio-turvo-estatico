@@ -16,10 +16,15 @@ test('marks a module without valid collection data as under construction', () =>
   });
 });
 
-test('every current data module has a published snapshot date', () => {
+test('reports dates only for modules with a published snapshot', () => {
   const statuses = buildModuleStatuses(new URL('../public/data/', import.meta.url).pathname);
   assert.equal(Object.keys(statuses).length, 11);
   for (const id of Object.keys(moduleSnapshots)) {
+    if (id === 'procurement' || id === 'security') {
+      assert.equal(statuses[id].status, 'building', id);
+      assert.equal(statuses[id].lastCollectedAt, null, id);
+      continue;
+    }
     assert.equal(statuses[id].status, 'available', id);
     assert.ok(statuses[id].lastCollectedAt, id);
   }

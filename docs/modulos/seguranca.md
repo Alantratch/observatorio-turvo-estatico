@@ -1,5 +1,7 @@
 # Segurança Pública e Defesa Social (SESP/PR)
 
+> **Publicação suspensa.** A base legada foi montada a partir de uma lista fixa no código e não comprova coleta oficial. Está preservada para auditoria no repositório, sem downloads ou indicadores no site. As seções abaixo descrevem o formato legado, não um serviço disponível.
+
 Módulo de estatísticas oficiais de ocorrências policiais e segurança pública para Turvo/PR (código IBGE 4127965) e comparação regional na Comarca / Vale do Ivaí / Região de Guarapuava.
 
 - **Fonte autoritativa**: Secretaria da Segurança Pública do Paraná (SESP/PR) · Coordenadoria de Análise e Planejamento Estratégico (CAPE).
